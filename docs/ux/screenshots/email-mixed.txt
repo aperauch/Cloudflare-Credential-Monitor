@@ -1,0 +1,32 @@
+Subject: Cloudflare credentials: 1 expired, 1 needs attention, 1 expiring, 1 source failing
+
+3 credentials need action
+
+Needs attention: ci-deploy-github
+Access service token · Acme - Staging
+Leak reported by github on Dec 10, 2026 UTC · Expires Feb 10, 2027 UTC
+View in dashboard: https://credential-expiry.example.com/credentials/crd_XT8WGPJP7ZZ62FT9
+Open in Cloudflare: https://one.dash.cloudflare.com/?to=/00000000000000000000000000000002/access/service-auth/service-tokens
+
+Expired: terraform-staging
+Account API token · Acme - Staging
+Expired 3 days ago (Dec 7, 2026 UTC)
+View in dashboard: https://credential-expiry.example.com/credentials/crd_YFJ68YKFNYBA422G
+Open in Cloudflare: https://dash.cloudflare.com/00000000000000000000000000000002/api-tokens
+
+Expiring: github-actions-deploy
+Account API token · Acme - Production
+Expires in 6 days (Dec 17, 2026 UTC)
+View in dashboard: https://credential-expiry.example.com/credentials/crd_default
+Open in Cloudflare: https://dash.cloudflare.com/00000000000000000000000000000001/api-tokens
+
+1 source has scan errors
+
+Source failing: Acme - Staging
+Account source · SCAN_TOKEN_STAGING
+Advanced certificates failed in 2 scans in a row: HTTP 403 Forbidden (code 10000: Authentication error)
+View sources: https://credential-expiry.example.com/sources
+
+Includes 2 alerts that couldn't be delivered to this channel earlier.
+
+Sent by Credential expiry monitor after the scan at 18:00 UTC. Manage notifications: https://credential-expiry.example.com/notifications

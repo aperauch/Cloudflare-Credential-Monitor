@@ -1,0 +1,109 @@
+{
+  "type": "credential_expiry.digest",
+  "version": 1,
+  "scan_run_id": "run_2026121018",
+  "sent_at": "2026-12-10T18:00:07.000Z",
+  "dashboard_url": "https://credential-expiry.example.com/",
+  "counts": {
+    "expired": 1,
+    "attention": 1,
+    "expiring": 1,
+    "source_failing": 1
+  },
+  "alerts": [
+    {
+      "alert_id": "alr_sample001",
+      "kind": "attention",
+      "threshold_days": null,
+      "status": "attention",
+      "reason": "Leak reported by github on Dec 10, 2026 UTC",
+      "resent": true,
+      "expires_at": "2027-02-10T00:00:00.000Z",
+      "days_left": 61,
+      "credential": {
+        "id": "crd_XT8WGPJP7ZZ62FT9",
+        "type": "service_token",
+        "name": "ci-deploy-github",
+        "cloudflare_id": "0e1111260779329cd582018284ec61a0",
+        "scope": {
+          "kind": "account",
+          "id": "00000000000000000000000000000002",
+          "label": "Acme - Staging"
+        },
+        "zone_name": null
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_XT8WGPJP7ZZ62FT9",
+      "cloudflare_url": "https://one.dash.cloudflare.com/?to=/00000000000000000000000000000002/access/service-auth/service-tokens"
+    },
+    {
+      "alert_id": "alr_sample002",
+      "kind": "expired",
+      "threshold_days": null,
+      "status": "expired",
+      "reason": null,
+      "resent": true,
+      "expires_at": "2026-12-07T14:00:00.000Z",
+      "days_left": -3,
+      "credential": {
+        "id": "crd_YFJ68YKFNYBA422G",
+        "type": "account_token",
+        "name": "terraform-staging",
+        "cloudflare_id": "2af493995f5ddfb45e802a0425a8e40c",
+        "scope": {
+          "kind": "account",
+          "id": "00000000000000000000000000000002",
+          "label": "Acme - Staging"
+        },
+        "zone_name": null
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_YFJ68YKFNYBA422G",
+      "cloudflare_url": "https://dash.cloudflare.com/00000000000000000000000000000002/api-tokens"
+    },
+    {
+      "alert_id": "alr_sample003",
+      "kind": "threshold",
+      "threshold_days": 7,
+      "status": "expiring",
+      "reason": null,
+      "resent": false,
+      "expires_at": "2026-12-17T00:00:00.000Z",
+      "days_left": 6,
+      "credential": {
+        "id": "crd_default",
+        "type": "account_token",
+        "name": "github-actions-deploy",
+        "cloudflare_id": "ce1b18a585cef4664c4388e3dd0cba68",
+        "scope": {
+          "kind": "account",
+          "id": "00000000000000000000000000000001",
+          "label": "Acme - Production"
+        },
+        "zone_name": null
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_default",
+      "cloudflare_url": "https://dash.cloudflare.com/00000000000000000000000000000001/api-tokens"
+    },
+    {
+      "alert_id": "alr_source001",
+      "kind": "source_failing",
+      "threshold_days": null,
+      "status": "source_failing",
+      "reason": "HTTP 403 Forbidden (code 10000: Authentication error)",
+      "resent": false,
+      "expires_at": null,
+      "days_left": null,
+      "credential": null,
+      "source": {
+        "id": "staging",
+        "label": "Acme - Staging",
+        "kind": "account",
+        "secret_name": "SCAN_TOKEN_STAGING"
+      },
+      "dashboard_url": "https://credential-expiry.example.com/sources",
+      "cloudflare_url": null
+    }
+  ]
+}

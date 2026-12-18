@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1150" viewBox="0 0 1400 1150" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>Scan process: what one scan run does</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 14px; fill: #4B5563; }
+      .h { font-size: 15px; font-weight: 700; fill: #111827; }
+      .h2 { font-size: 13px; font-weight: 700; fill: #111827; }
+      .b { font-size: 12.5px; fill: #374151; }
+      .s { font-size: 11.5px; fill: #4B5563; }
+      .m { font-size: 11px; fill: #1F2937; font-family: Menlo, Consolas, monospace; }
+      .fl { font-size: 12.5px; font-weight: 700; fill: #B91C1C; }
+      .fs { font-size: 11.5px; fill: #7F1D1D; }
+      .num { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+      .muted { font-size: 12px; font-weight: 700; fill: #6B7280; letter-spacing: 0.3px; }
+      .compute { fill: #FFF5EB; stroke: #F6821F; stroke-width: 1.5; }
+      .step { fill: #FFFFFF; stroke: #F6821F; stroke-width: 1.4; }
+      .data { fill: #EAF2FF; stroke: #2563EB; stroke-width: 1.4; }
+      .msg { fill: #EAF8EF; stroke: #16A34A; stroke-width: 1.4; }
+      .sec { fill: #F3EEFF; stroke: #7C3AED; stroke-width: 1.4; }
+      .note { fill: #F9FAFB; stroke: #D1D5DB; stroke-width: 1.2; }
+      .obs { fill: #FEF9E7; stroke: #CA8A04; stroke-width: 1.4; }
+      .fail { fill: #FEF2F2; stroke: #DC2626; stroke-width: 1.2; }
+      .edge { fill: none; stroke: #4B5563; stroke-width: 1.6; }
+      .edgeRed { fill: none; stroke: #DC2626; stroke-width: 1.3; stroke-dasharray: 4 3; }
+      .link { fill: none; stroke: #9CA3AF; stroke-width: 1.2; stroke-dasharray: 3 3; }
+      .bracket { fill: none; stroke: #CA8A04; stroke-width: 2; }
+      .dot { fill: #F6821F; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1150" fill="#FFFFFF"/>
+  <text x="40" y="48" class="title">Scan process: what one scan run does</text>
+  <text x="40" y="74" class="subtitle">worker/scan/run.ts. The Cron Trigger runs a full scan every 6 hours, and Scan now runs the same code. Only one scan runs at a time.</text>
+
+  <!-- Triggers -->
+  <rect x="300" y="104" width="290" height="80" rx="10" class="compute"/>
+  <text x="316" y="129" class="h">Cron Trigger</text>
+  <text x="316" y="149" class="m">0 */6 * * *  →  scheduled()</text>
+  <text x="316" y="169" class="s">Full scan of every source</text>
+
+  <rect x="610" y="104" width="290" height="80" rx="10" class="compute"/>
+  <text x="626" y="129" class="h">Scan now</text>
+  <text x="626" y="149" class="m">POST /api/scans</text>
+  <text x="626" y="169" class="s">Any signed-in user. A type page sends a scope.</text>
+
+  <path d="M445,184 L445,216" class="edge" marker-end="url(#arrow)"/>
+  <path d="M755,184 L755,216" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Steps -->
+  <g>
+    <rect x="300" y="220" width="600" height="72" rx="10" class="step"/>
+    <circle cx="322" cy="242" r="11" class="dot"/><text x="322" y="246" class="num" text-anchor="middle">1</text>
+    <text x="342" y="247" class="h">Claim the run</text>
+    <text x="320" y="268" class="b">Refused if another run's heartbeat is under 30 s old, whatever its scope.</text>
+    <text x="320" y="284" class="b">Inserts a scan_runs row: status running, trigger, who, and scope.</text>
+
+    <rect x="300" y="322" width="600" height="72" rx="10" class="step"/>
+    <circle cx="322" cy="344" r="11" class="dot"/><text x="322" y="348" class="num" text-anchor="middle">2</text>
+    <text x="342" y="349" class="h">Seed defaults</text>
+    <text x="320" y="370" class="b">First run only: creates the "Alert email" channel for DEFAULT_ALERT_RECIPIENT.</text>
+    <text x="320" y="386" class="b">It never runs again, so deleting that channel sticks.</text>
+
+    <rect x="300" y="424" width="600" height="72" rx="10" class="step"/>
+    <circle cx="322" cy="446" r="11" class="dot"/><text x="322" y="450" class="num" text-anchor="middle">3</text>
+    <text x="342" y="451" class="h">Collect every source, 6 at a time</text>
+    <text x="320" y="472" class="b">One collector per source: SCAN_SOURCES and tokens added on Sources, each read-only.</text>
+    <text x="320" y="488" class="b">A failing source can't stop the others. A scoped scan reads only its page's types.</text>
+
+    <rect x="300" y="526" width="600" height="72" rx="10" class="data"/>
+    <circle cx="322" cy="548" r="11" class="dot"/><text x="322" y="552" class="num" text-anchor="middle">4</text>
+    <text x="342" y="553" class="h">Store results in D1</text>
+    <text x="320" y="574" class="b">Upserts credentials; marks them removed or not refreshed per scope, type, and zone.</text>
+    <text x="320" y="590" class="b">Updates source_state and scan_errors. A full scan also retires removed sources.</text>
+
+    <rect x="300" y="628" width="600" height="72" rx="10" class="step"/>
+    <circle cx="322" cy="650" r="11" class="dot"/><text x="322" y="654" class="num" text-anchor="middle">5</text>
+    <text x="342" y="655" class="h">Sync token usage</text>
+    <text x="320" y="676" class="b">Audit Logs v2 for account sources (full scans and the Account API tokens page).</text>
+    <text x="320" y="692" class="b">Whole hours, up to 25 pages per account, plus each token's owner. Kept 8 days.</text>
+
+    <rect x="300" y="730" width="600" height="72" rx="10" class="step"/>
+    <circle cx="322" cy="752" r="11" class="dot"/><text x="322" y="756" class="num" text-anchor="middle">6</text>
+    <text x="342" y="757" class="h">Evaluate alerts</text>
+    <text x="320" y="778" class="b">Writes each alert row, with a unique dedupe key, before anything is sent.</text>
+    <text x="320" y="794" class="b">Also ends mutes whose date has passed or whose credential was renewed.</text>
+
+    <rect x="300" y="832" width="600" height="72" rx="10" class="msg"/>
+    <circle cx="322" cy="854" r="11" class="dot"/><text x="322" y="858" class="num" text-anchor="middle">7</text>
+    <text x="342" y="859" class="h">Send digests</text>
+    <text x="320" y="880" class="b">At most one digest per enabled channel: new alerts plus failed deliveries</text>
+    <text x="320" y="896" class="b">less than 7 days old. Each result is written to alert_deliveries.</text>
+
+    <rect x="300" y="934" width="600" height="72" rx="10" class="step"/>
+    <circle cx="322" cy="956" r="11" class="dot"/><text x="322" y="960" class="num" text-anchor="middle">8</text>
+    <text x="342" y="961" class="h">Clean up</text>
+    <text x="320" y="982" class="b">Scan runs and errors after 90 days · alerts and deliveries after 365 days</text>
+    <text x="320" y="998" class="b">Removed credentials after 30 days · audit log after 365 days</text>
+
+    <rect x="300" y="1036" width="600" height="72" rx="10" class="obs"/>
+    <circle cx="322" cy="1058" r="11" class="dot"/><text x="322" y="1062" class="num" text-anchor="middle">9</text>
+    <text x="342" y="1063" class="h">Finish the run</text>
+    <text x="320" y="1084" class="b">Status: succeeded (every source OK), partial, or failed (nothing could be read).</text>
+    <text x="320" y="1100" class="b">Logs scan_finished with counts and duration. Scan now returns the run summary.</text>
+  </g>
+
+  <path d="M600,292 L600,318" class="edge" marker-end="url(#arrow)"/>
+  <path d="M600,394 L600,420" class="edge" marker-end="url(#arrow)"/>
+  <path d="M600,496 L600,522" class="edge" marker-end="url(#arrow)"/>
+  <path d="M600,598 L600,624" class="edge" marker-end="url(#arrow)"/>
+  <path d="M600,700 L600,726" class="edge" marker-end="url(#arrow)"/>
+  <path d="M600,802 L600,828" class="edge" marker-end="url(#arrow)"/>
+  <path d="M600,904 L600,930" class="edge" marker-end="url(#arrow)"/>
+  <path d="M600,1006 L600,1032" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Left: outcomes -->
+  <text x="40" y="212" class="muted">OTHER OUTCOMES</text>
+  <rect x="40" y="226" width="220" height="62" rx="10" class="fail"/>
+  <text x="54" y="249" class="fl">409 scan_running</text>
+  <text x="54" y="268" class="fs">Cron: logs scan_skipped</text>
+  <text x="54" y="283" class="fs">and waits for the next slot</text>
+  <path d="M300,257 L264,257" class="edgeRed" marker-end="url(#arrowRed)"/>
+
+  <path d="M280,430 L272,430 L272,1000 L280,1000" class="bracket"/>
+  <rect x="40" y="620" width="220" height="140" rx="10" class="obs"/>
+  <text x="54" y="644" class="h2">Heartbeat</text>
+  <text x="54" y="664" class="s">Every 5 s while the run works,</text>
+  <text x="54" y="680" class="s">including retry waits and sends.</text>
+  <text x="54" y="700" class="s">No heartbeat for 30 s: the run</text>
+  <text x="54" y="716" class="s">shows as Interrupted, and the</text>
+  <text x="54" y="732" class="s">next scan can start. Pending</text>
+  <text x="54" y="748" class="s">deliveries are retried.</text>
+  <path d="M260,690 L272,690" class="bracket"/>
+
+  <rect x="40" y="1036" width="220" height="72" rx="10" class="fail"/>
+  <text x="54" y="1058" class="fl">Unexpected error</text>
+  <text x="54" y="1077" class="fs">Any step: the run is marked</text>
+  <text x="54" y="1093" class="fs">failed; logs scan_failed</text>
+  <path d="M260,1072 L296,1072" class="edgeRed" marker-end="url(#arrowRed)"/>
+
+  <!-- Right: notes -->
+  <text x="940" y="212" class="muted">DETAILS</text>
+
+  <rect x="940" y="410" width="420" height="200" rx="10" class="note"/>
+  <text x="956" y="434" class="h2">Collectors (worker/scan/collect.ts)</text>
+  <text x="956" y="456" class="s">Account source: token check · account API tokens · Access</text>
+  <text x="956" y="472" class="s">service tokens · zones, 4 at a time, with certificate packs,</text>
+  <text x="956" y="488" class="s">custom, custom hostname, origin, AOP, and API Shield client</text>
+  <text x="956" y="504" class="s">certificates · account mTLS, Access mTLS, and Gateway</text>
+  <text x="956" y="520" class="s">certificates · account members</text>
+  <text x="956" y="542" class="s">User source: token check · that user's API tokens</text>
+  <text x="956" y="564" class="s">Each call: 20 s timeout, up to 4 tries on 429 and 5xx, with</text>
+  <text x="956" y="580" class="s">backoff, jitter, and Retry-After. A 403 on an optional type</text>
+  <text x="956" y="596" class="s">hides that type instead of failing the source.</text>
+  <path d="M900,460 L936,460" class="link"/>
+
+  <rect x="940" y="690" width="420" height="140" rx="10" class="note"/>
+  <text x="956" y="714" class="h2">Alert rules</text>
+  <text x="956" y="736" class="s">Threshold: daysLeft ≤ T for each selected threshold. Only the</text>
+  <text x="956" y="752" class="s">smallest new one is sent; the others are skipped (superseded).</text>
+  <text x="956" y="768" class="s">Expired: once per expiry date. Needs attention: once per episode.</text>
+  <text x="956" y="784" class="s">Source failing: 2 failed scans in a row (if turned on).</text>
+  <text x="956" y="800" class="s">Muted and disabled credentials don't alert, except leak reports.</text>
+  <text x="956" y="816" class="s">A new expiry date (renewal) skips undelivered alerts (renewed).</text>
+  <path d="M900,766 L936,766" class="link"/>
+
+  <rect x="940" y="850" width="420" height="140" rx="10" class="note"/>
+  <text x="956" y="874" class="h2">Delivery</text>
+  <text x="956" y="896" class="s">Email: Email Service from ALERT_FROM, or Microsoft Graph.</text>
+  <text x="956" y="912" class="s">Webhook: HTTPS POST of JSON, 10 s timeout, optional auth</text>
+  <text x="956" y="928" class="s">header and X-Signature-256. Any 2xx counts as sent.</text>
+  <text x="956" y="944" class="s">Failed deliveries are retried at every scan for 7 days, then</text>
+  <text x="956" y="960" class="s">marked "Gave up after 7 days". Admins can also select Retry</text>
+  <text x="956" y="976" class="s">failed deliveries in Alert history.</text>
+  <path d="M900,868 L936,868" class="link"/>
+</svg>

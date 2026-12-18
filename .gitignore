@@ -1,0 +1,16 @@
+node_modules
+.cloudflare
+.dev.vars
+.env*
+dist
+.DS_Store
+
+# This deployment's settings: npm run setup writes them for each account (decision 62)
+deployment.json
+deployment.json.bak
+
+# Browser captures (they can hold dashboard session cookies)
+*.[hH][aA][rR]
+
+# Screenshots stay local (decision 71); the digest samples (npm run digests) are kept
+docs/ux/screenshots/**/*.png

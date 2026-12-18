@@ -1,0 +1,240 @@
+{
+  "type": "credential_expiry.digest",
+  "version": 1,
+  "scan_run_id": "run_2026121018",
+  "sent_at": "2026-12-10T18:00:07.000Z",
+  "dashboard_url": "https://credential-expiry.example.com/",
+  "counts": {
+    "expired": 1,
+    "attention": 1,
+    "expiring": 7,
+    "source_failing": 0
+  },
+  "alerts": [
+    {
+      "alert_id": "alr_sample001",
+      "kind": "attention",
+      "threshold_days": null,
+      "status": "attention",
+      "reason": "Leak reported by github on Dec 10, 2026 UTC",
+      "resent": false,
+      "expires_at": "2027-02-10T00:00:00.000Z",
+      "days_left": 61,
+      "credential": {
+        "id": "crd_XT8WGPJP7ZZ62FT9",
+        "type": "service_token",
+        "name": "ci-deploy-github",
+        "cloudflare_id": "0e1111260779329cd582018284ec61a0",
+        "scope": {
+          "kind": "account",
+          "id": "00000000000000000000000000000002",
+          "label": "Acme - Staging"
+        },
+        "zone_name": null
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_XT8WGPJP7ZZ62FT9",
+      "cloudflare_url": "https://one.dash.cloudflare.com/?to=/00000000000000000000000000000002/access/service-auth/service-tokens"
+    },
+    {
+      "alert_id": "alr_sample002",
+      "kind": "expired",
+      "threshold_days": null,
+      "status": "expired",
+      "reason": null,
+      "resent": false,
+      "expires_at": "2026-12-07T14:00:00.000Z",
+      "days_left": -3,
+      "credential": {
+        "id": "crd_YFJ68YKFNYBA422G",
+        "type": "account_token",
+        "name": "terraform-staging",
+        "cloudflare_id": "2af493995f5ddfb45e802a0425a8e40c",
+        "scope": {
+          "kind": "account",
+          "id": "00000000000000000000000000000002",
+          "label": "Acme - Staging"
+        },
+        "zone_name": null
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_YFJ68YKFNYBA422G",
+      "cloudflare_url": "https://dash.cloudflare.com/00000000000000000000000000000002/api-tokens"
+    },
+    {
+      "alert_id": "alr_sample007",
+      "kind": "threshold",
+      "threshold_days": 7,
+      "status": "expiring",
+      "reason": null,
+      "resent": false,
+      "expires_at": "2026-12-15T00:00:00.000Z",
+      "days_left": 4,
+      "credential": {
+        "id": "crd_1MYCET8XHTJCT8CA",
+        "type": "service_token",
+        "name": "monitoring-probe",
+        "cloudflare_id": "c4c0e865cbae004da0fa1a427c5c43f3",
+        "scope": {
+          "kind": "account",
+          "id": "00000000000000000000000000000001",
+          "label": "Acme - Production"
+        },
+        "zone_name": null
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_1MYCET8XHTJCT8CA",
+      "cloudflare_url": "https://one.dash.cloudflare.com/?to=/00000000000000000000000000000001/access/service-auth/service-tokens"
+    },
+    {
+      "alert_id": "alr_sample003",
+      "kind": "threshold",
+      "threshold_days": 7,
+      "status": "expiring",
+      "reason": null,
+      "resent": false,
+      "expires_at": "2026-12-17T00:00:00.000Z",
+      "days_left": 6,
+      "credential": {
+        "id": "crd_default",
+        "type": "account_token",
+        "name": "github-actions-deploy",
+        "cloudflare_id": "ce1b18a585cef4664c4388e3dd0cba68",
+        "scope": {
+          "kind": "account",
+          "id": "00000000000000000000000000000001",
+          "label": "Acme - Production"
+        },
+        "zone_name": null
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_default",
+      "cloudflare_url": "https://dash.cloudflare.com/00000000000000000000000000000001/api-tokens"
+    },
+    {
+      "alert_id": "alr_sample009",
+      "kind": "threshold",
+      "threshold_days": 7,
+      "status": "expiring",
+      "reason": null,
+      "resent": false,
+      "expires_at": "2026-12-17T00:00:00.000Z",
+      "days_left": 6,
+      "credential": {
+        "id": "crd_68CXYNZB1JSQW8EF",
+        "type": "certificate",
+        "name": "status.acme.example",
+        "cloudflare_id": "3728a882-686c-9b21-36e3-a8adb155515a",
+        "scope": {
+          "kind": "account",
+          "id": "00000000000000000000000000000001",
+          "label": "Acme - Production"
+        },
+        "zone_name": "status.acme.example"
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_68CXYNZB1JSQW8EF",
+      "cloudflare_url": "https://dash.cloudflare.com/00000000000000000000000000000001/status.acme.example/ssl-tls/edge-certificates"
+    },
+    {
+      "alert_id": "alr_sample004",
+      "kind": "threshold",
+      "threshold_days": 14,
+      "status": "expiring",
+      "reason": null,
+      "resent": false,
+      "expires_at": "2026-12-23T00:00:00.000Z",
+      "days_left": 12,
+      "credential": {
+        "id": "crd_M98D0HYCR0PKD9FG",
+        "type": "account_token",
+        "name": "splunk-logpush",
+        "cloudflare_id": "fff8e27e5618e95e8d945925efefb348",
+        "scope": {
+          "kind": "account",
+          "id": "00000000000000000000000000000001",
+          "label": "Acme - Production"
+        },
+        "zone_name": null
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_M98D0HYCR0PKD9FG",
+      "cloudflare_url": "https://dash.cloudflare.com/00000000000000000000000000000001/api-tokens"
+    },
+    {
+      "alert_id": "alr_sample005",
+      "kind": "threshold",
+      "threshold_days": 14,
+      "status": "expiring",
+      "reason": null,
+      "resent": false,
+      "expires_at": "2026-12-23T00:00:00.000Z",
+      "days_left": 12,
+      "credential": {
+        "id": "crd_92A5FGXWD4WYQ1VZ",
+        "type": "account_token",
+        "name": "credential-monitor-staging",
+        "cloudflare_id": "14fba852e55ed23404fa0130a3ce3895",
+        "scope": {
+          "kind": "account",
+          "id": "00000000000000000000000000000002",
+          "label": "Acme - Staging"
+        },
+        "zone_name": null
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_92A5FGXWD4WYQ1VZ",
+      "cloudflare_url": "https://dash.cloudflare.com/00000000000000000000000000000002/api-tokens"
+    },
+    {
+      "alert_id": "alr_sample008",
+      "kind": "threshold",
+      "threshold_days": 30,
+      "status": "expiring",
+      "reason": null,
+      "resent": false,
+      "expires_at": "2027-01-01T00:00:00.000Z",
+      "days_left": 21,
+      "credential": {
+        "id": "crd_MFMK689G3PPDCWX3",
+        "type": "service_token",
+        "name": "backup-sync",
+        "cloudflare_id": "2efa9a8242c0d5744cdd1a20930b2c6b",
+        "scope": {
+          "kind": "account",
+          "id": "00000000000000000000000000000002",
+          "label": "Acme - Staging"
+        },
+        "zone_name": null
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_MFMK689G3PPDCWX3",
+      "cloudflare_url": "https://one.dash.cloudflare.com/?to=/00000000000000000000000000000002/access/service-auth/service-tokens"
+    },
+    {
+      "alert_id": "alr_sample006",
+      "kind": "threshold",
+      "threshold_days": 30,
+      "status": "expiring",
+      "reason": null,
+      "resent": false,
+      "expires_at": "2027-01-05T00:00:00.000Z",
+      "days_left": 25,
+      "credential": {
+        "id": "crd_7TEG48V3GKE90N39",
+        "type": "user_token",
+        "name": "wrangler-ci",
+        "cloudflare_id": "e8b8b49068e5858398ae70490d594bb3",
+        "scope": {
+          "kind": "user",
+          "id": "usr_alexmorgan",
+          "label": "alex.morgan@example.com"
+        },
+        "zone_name": null
+      },
+      "source": null,
+      "dashboard_url": "https://credential-expiry.example.com/credentials/crd_7TEG48V3GKE90N39",
+      "cloudflare_url": "https://dash.cloudflare.com/profile/api-tokens"
+    }
+  ]
+}

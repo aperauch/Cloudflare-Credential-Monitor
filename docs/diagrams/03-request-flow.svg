@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1070" viewBox="0 0 1400 1070" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>Request flow: from the browser to D1</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 14px; fill: #4B5563; }
+      .section { font-size: 13px; font-weight: 700; fill: #C2410C; letter-spacing: 0.3px; }
+      .h { font-size: 15px; font-weight: 700; fill: #111827; }
+      .h2 { font-size: 13px; font-weight: 700; fill: #111827; }
+      .b { font-size: 12.5px; fill: #374151; }
+      .s { font-size: 11.5px; fill: #4B5563; }
+      .m { font-size: 11px; fill: #1F2937; font-family: Menlo, Consolas, monospace; }
+      .mk { font-size: 11.5px; font-weight: 700; fill: #111827; font-family: Menlo, Consolas, monospace; }
+      .lbl { font-size: 11.5px; font-weight: 600; fill: #374151; }
+      .fl { font-size: 12px; font-weight: 700; fill: #B91C1C; }
+      .fs { font-size: 11px; fill: #7F1D1D; font-family: Menlo, Consolas, monospace; }
+      .num { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .compute { fill: #FFF5EB; stroke: #F6821F; stroke-width: 1.5; }
+      .data { fill: #EAF2FF; stroke: #2563EB; stroke-width: 1.5; }
+      .sec { fill: #F3EEFF; stroke: #7C3AED; stroke-width: 1.5; }
+      .msg { fill: #EAF8EF; stroke: #16A34A; stroke-width: 1.5; }
+      .ext { fill: #F4F4F5; stroke: #71717A; stroke-width: 1.5; }
+      .card { fill: #FFFFFF; stroke: #D1D5DB; stroke-width: 1.2; }
+      .fail { fill: #FEF2F2; stroke: #DC2626; stroke-width: 1.2; }
+      .decision { fill: #FFFFFF; stroke: #7C3AED; stroke-width: 1.5; }
+      .edge { fill: none; stroke: #4B5563; stroke-width: 1.6; }
+      .edgeRed { fill: none; stroke: #DC2626; stroke-width: 1.3; stroke-dasharray: 4 3; }
+      .dashed { stroke-dasharray: 5 4; }
+      .rule { stroke: #E5E7EB; stroke-width: 1; }
+      .dot { fill: #F6821F; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="1070" fill="#FFFFFF"/>
+  <text x="40" y="48" class="title">Request flow: from the browser to D1</text>
+  <text x="40" y="74" class="subtitle">Every request passes Cloudflare Access at the edge. API requests then pass the Worker's middleware, in order, before a route runs.</text>
+
+  <!-- Section 1 -->
+  <text x="40" y="120" class="section">1  AT THE EDGE</text>
+
+  <rect x="40" y="150" width="180" height="90" rx="10" class="ext"/>
+  <text x="56" y="176" class="h">Browser</text>
+  <text x="56" y="198" class="b">Dashboard page or</text>
+  <text x="56" y="216" class="b">fetch('/api/…')</text>
+
+  <rect x="270" y="150" width="200" height="90" rx="10" class="sec"/>
+  <text x="286" y="176" class="h">Cloudflare edge</text>
+  <text x="286" y="198" class="b">TLS for notifier.&lt;domain&gt;</text>
+  <text x="286" y="216" class="b">Access app on the hostname</text>
+
+  <polygon points="505,195 590,140 675,195 590,250" class="decision"/>
+  <text x="590" y="191" class="h2" text-anchor="middle">Access session</text>
+  <text x="590" y="208" class="h2" text-anchor="middle">valid?</text>
+
+  <rect x="480" y="290" width="220" height="86" rx="10" class="sec"/>
+  <text x="496" y="314" class="h2">Access login page</text>
+  <text x="496" y="334" class="b">IdP sign-in, allow policy</text>
+  <text x="496" y="352" class="b">Sets the CF_Authorization</text>
+  <text x="496" y="368" class="b">cookie (24-hour session)</text>
+
+  <polygon points="755,195 840,140 925,195 840,250" class="decision"/>
+  <text x="840" y="191" class="h2" text-anchor="middle">Path starts</text>
+  <text x="840" y="208" class="h2" text-anchor="middle">with /api/?</text>
+
+  <rect x="740" y="290" width="200" height="86" rx="10" class="compute"/>
+  <text x="756" y="314" class="h2">Static assets</text>
+  <text x="756" y="334" class="b">index.html, JS, CSS</text>
+  <text x="756" y="352" class="b">SPA fallback to index.html</text>
+  <text x="756" y="368" class="b">public/_headers (HSTS)</text>
+
+  <rect x="995" y="150" width="210" height="90" rx="10" class="compute"/>
+  <text x="1011" y="176" class="h">Worker fetch()</text>
+  <text x="1011" y="198" class="b">Hono app (worker/index.ts)</text>
+  <text x="1011" y="216" class="m">runWorkerFirst: /api/*</text>
+
+  <rect x="1240" y="150" width="120" height="90" rx="10" class="card"/>
+  <text x="1252" y="174" class="h2">Not proxied</text>
+  <text x="1252" y="194" class="s">workers.dev and</text>
+  <text x="1252" y="210" class="s">Preview URLs are</text>
+  <text x="1252" y="226" class="s">off: no bypass</text>
+
+  <path d="M220,195 L266,195" class="edge" marker-end="url(#arrow)"/>
+  <path d="M470,195 L501,195" class="edge" marker-end="url(#arrow)"/>
+  <path d="M675,195 L751,195" class="edge" marker-end="url(#arrow)"/>
+  <text x="700" y="187" class="lbl">Yes</text>
+  <text x="684" y="215" class="s">+ JWT header</text>
+  <path d="M590,250 L590,286" class="edge" marker-end="url(#arrow)"/>
+  <text x="598" y="273" class="lbl">No</text>
+  <path d="M480,333 L130,333 L130,244" class="edge dashed" marker-end="url(#arrow)"/>
+  <text x="150" y="325" class="s">signed in: the browser retries with the session cookie</text>
+  <path d="M840,250 L840,286" class="edge" marker-end="url(#arrow)"/>
+  <text x="848" y="273" class="lbl">No</text>
+  <path d="M925,195 L991,195" class="edge" marker-end="url(#arrow)"/>
+  <text x="945" y="187" class="lbl">Yes</text>
+
+  <!-- Section 2 -->
+  <text x="40" y="410" class="section">2  IN THE WORKER: MIDDLEWARE (worker/http.ts), THEN THE ROUTE</text>
+  <path d="M1100,240 L1100,428 L125,428 L125,466" class="edge" marker-end="url(#arrow)"/>
+  <text x="1110" y="420" class="lbl">API request with Cf-Access-Jwt-Assertion</text>
+
+  <g>
+    <rect x="45" y="470" width="160" height="100" rx="10" class="card"/>
+    <circle cx="63" cy="490" r="10" class="dot"/><text x="63" y="494" class="num" text-anchor="middle">1</text>
+    <text x="80" y="495" class="h2">requestLog</text>
+    <text x="57" y="518" class="s">Request ID = Ray ID</text>
+    <text x="57" y="535" class="s">Logs api_request with</text>
+    <text x="57" y="552" class="s">status and duration</text>
+
+    <rect x="235" y="470" width="160" height="100" rx="10" class="card"/>
+    <circle cx="253" cy="490" r="10" class="dot"/><text x="253" y="494" class="num" text-anchor="middle">2</text>
+    <text x="270" y="495" class="h2">secureHeaders</text>
+    <text x="247" y="518" class="s">HSTS, nosniff,</text>
+    <text x="247" y="535" class="s">X-Frame-Options,</text>
+    <text x="247" y="552" class="s">Referrer-Policy</text>
+
+    <rect x="425" y="470" width="160" height="100" rx="10" class="card"/>
+    <circle cx="443" cy="490" r="10" class="dot"/><text x="443" y="494" class="num" text-anchor="middle">3</text>
+    <text x="460" y="495" class="h2">noStore</text>
+    <text x="437" y="518" class="s">Cache-Control:</text>
+    <text x="437" y="535" class="s">no-store on every</text>
+    <text x="437" y="552" class="s">API response</text>
+
+    <rect x="615" y="470" width="160" height="100" rx="10" class="sec"/>
+    <circle cx="633" cy="490" r="10" class="dot"/><text x="633" y="494" class="num" text-anchor="middle">4</text>
+    <text x="650" y="495" class="h2">authenticate</text>
+    <text x="627" y="518" class="s">jose: RS256, issuer,</text>
+    <text x="627" y="535" class="s">audience, expiry</text>
+    <text x="627" y="552" class="s">email → admin or viewer</text>
+
+    <rect x="805" y="470" width="160" height="100" rx="10" class="sec"/>
+    <circle cx="823" cy="490" r="10" class="dot"/><text x="823" y="494" class="num" text-anchor="middle">5</text>
+    <text x="840" y="495" class="h2">sameOriginWrites</text>
+    <text x="817" y="518" class="s">Writes need the same</text>
+    <text x="817" y="535" class="s">Origin and a JSON</text>
+    <text x="817" y="552" class="s">Content-Type (CSRF)</text>
+
+    <rect x="995" y="470" width="160" height="100" rx="10" class="sec"/>
+    <circle cx="1013" cy="490" r="10" class="dot"/><text x="1013" y="494" class="num" text-anchor="middle">6</text>
+    <text x="1030" y="495" class="h2">adminWrites</text>
+    <text x="1007" y="518" class="s">Writes need an admin,</text>
+    <text x="1007" y="535" class="s">except an allow list</text>
+    <text x="1007" y="552" class="s">(deny by default)</text>
+
+    <rect x="1185" y="470" width="175" height="100" rx="10" class="compute"/>
+    <circle cx="1203" cy="490" r="10" class="dot"/><text x="1203" y="494" class="num" text-anchor="middle">7</text>
+    <text x="1220" y="495" class="h2">Route sub-app</text>
+    <text x="1197" y="518" class="s">worker/routes/*.ts</text>
+    <text x="1197" y="535" class="s">Validates the body,</text>
+    <text x="1197" y="552" class="s">writes audit_log</text>
+  </g>
+
+  <path d="M205,520 L231,520" class="edge" marker-end="url(#arrow)"/>
+  <path d="M395,520 L421,520" class="edge" marker-end="url(#arrow)"/>
+  <path d="M585,520 L611,520" class="edge" marker-end="url(#arrow)"/>
+  <path d="M775,520 L801,520" class="edge" marker-end="url(#arrow)"/>
+  <path d="M965,520 L991,520" class="edge" marker-end="url(#arrow)"/>
+  <path d="M1155,520 L1181,520" class="edge" marker-end="url(#arrow)"/>
+
+  <rect x="45" y="606" width="540" height="64" rx="10" class="card"/>
+  <text x="61" y="628" class="h2">Errors</text>
+  <text x="61" y="647" class="s">Thrown HttpError → its status and the JSON error shape. Anything else → 500 and an</text>
+  <text x="61" y="663" class="s">api_unhandled_error log with the stack. An unknown /api route → JSON 404.</text>
+
+  <rect x="615" y="606" width="160" height="64" rx="10" class="fail"/>
+  <text x="627" y="630" class="fl">401 unauthenticated</text>
+  <text x="627" y="652" class="fs">authn_failed</text>
+  <rect x="805" y="606" width="160" height="64" rx="10" class="fail"/>
+  <text x="817" y="630" class="fl">403 bad_origin · 415</text>
+  <text x="817" y="652" class="fs">authz_denied</text>
+  <rect x="995" y="606" width="160" height="64" rx="10" class="fail"/>
+  <text x="1007" y="630" class="fl">403 forbidden</text>
+  <text x="1007" y="652" class="fs">authz_denied</text>
+  <path d="M695,570 L695,602" class="edgeRed" marker-end="url(#arrowRed)"/>
+  <path d="M885,570 L885,602" class="edgeRed" marker-end="url(#arrowRed)"/>
+  <path d="M1075,570 L1075,602" class="edgeRed" marker-end="url(#arrowRed)"/>
+
+  <rect x="1185" y="606" width="175" height="64" rx="10" class="data"/>
+  <text x="1197" y="630" class="h2">D1</text>
+  <text x="1197" y="650" class="s">Parameterized queries</text>
+  <path d="M1272,570 L1272,602" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Section 3 -->
+  <text x="40" y="716" class="section">3  ROUTES AND OUTBOUND CONNECTIONS</text>
+
+  <rect x="40" y="730" width="660" height="316" rx="10" class="card"/>
+  <text x="56" y="756" class="h">Route groups (worker/routes/, mounted under /api)</text>
+  <text x="56" y="780" class="lbl">File</text><text x="180" y="780" class="lbl">Endpoints</text><text x="586" y="780" class="lbl">Who</text>
+  <line x1="56" y1="788" x2="684" y2="788" class="rule"/>
+  <text x="56" y="809" class="mk">status.ts</text><text x="180" y="809" class="m">GET /api/me, /api/status, /api/overview</text><text x="586" y="809" class="s">Anyone</text>
+  <line x1="56" y1="819" x2="684" y2="819" class="rule"/>
+  <text x="56" y="840" class="mk">credentials.ts</text><text x="180" y="840" class="m">GET /api/credentials[/:id] · POST, DELETE …/mute</text><text x="586" y="840" class="s">Mute: admin</text>
+  <line x1="56" y1="850" x2="684" y2="850" class="rule"/>
+  <text x="56" y="871" class="mk">scans.ts</text><text x="180" y="871" class="m">POST /api/scans · GET /api/scans/:id</text><text x="586" y="871" class="s">Anyone</text>
+  <line x1="56" y1="881" x2="684" y2="881" class="rule"/>
+  <text x="56" y="902" class="mk">sources.ts</text><text x="180" y="902" class="m">GET /api/sources · POST …/user-tokens · DELETE …/:id</text><text x="586" y="902" class="s">Anyone (own)</text>
+  <line x1="56" y1="912" x2="684" y2="912" class="rule"/>
+  <text x="56" y="933" class="mk">alerts.ts</text><text x="180" y="933" class="m">GET /api/alerts · POST /api/alerts/retry</text><text x="586" y="933" class="s">Retry: admin</text>
+  <line x1="56" y1="943" x2="684" y2="943" class="rule"/>
+  <text x="56" y="964" class="mk">settings.ts</text><text x="180" y="964" class="m">GET, PUT /api/settings</text><text x="586" y="964" class="s">PUT: admin</text>
+  <line x1="56" y1="974" x2="684" y2="974" class="rule"/>
+  <text x="56" y="995" class="mk">channels.ts</text><text x="180" y="995" class="m">GET, POST, PATCH, DELETE /api/channels, tests</text><text x="586" y="995" class="s">Writes: admin</text>
+  <line x1="56" y1="1005" x2="684" y2="1005" class="rule"/>
+  <text x="56" y="1026" class="mk">admins.ts</text><text x="180" y="1026" class="m">GET, POST /api/admins · DELETE /api/admins/:email</text><text x="586" y="1026" class="s">Writes: admin</text>
+
+  <rect x="730" y="730" width="630" height="316" rx="10" class="card"/>
+  <text x="746" y="756" class="h">Outbound connections from the Worker</text>
+
+  <rect x="746" y="770" width="598" height="62" rx="8" class="ext"/>
+  <text x="760" y="790" class="h2">Cloudflare API</text><text x="880" y="790" class="m">api.cloudflare.com/client/v4</text>
+  <text x="760" y="808" class="s">Scans only. GET with a read-only Bearer token, 20 s timeout per call, up to 4 tries</text>
+  <text x="760" y="824" class="s">on 429 and 5xx with exponential backoff, jitter, and Retry-After</text>
+
+  <rect x="746" y="840" width="598" height="62" rx="8" class="sec"/>
+  <text x="760" y="860" class="h2">Access signing keys</text><text x="910" y="860" class="m">&lt;team&gt;.cloudflareaccess.com/cdn-cgi/access/certs</text>
+  <text x="760" y="878" class="s">jose fetches the JWKS with a 5 s timeout and caches it for 10 minutes; an unknown</text>
+  <text x="760" y="894" class="s">key ID triggers a refetch. If the keys can't be fetched, sign-in fails closed (401).</text>
+
+  <rect x="746" y="910" width="598" height="62" rx="8" class="msg"/>
+  <text x="760" y="930" class="h2">Email</text><text x="810" y="930" class="m">env.EMAIL.send() or Graph POST /users/{sender}/sendMail</text>
+  <text x="760" y="948" class="s">Email Service: the optional binding limits the sender and recipients (onboarded domain).</text>
+  <text x="760" y="964" class="s">Microsoft 365: client-credentials token from login.microsoftonline.com or .us, 10 s timeout.</text>
+
+  <rect x="746" y="980" width="598" height="56" rx="8" class="msg"/>
+  <text x="760" y="1000" class="h2">Webhook receivers</text><text x="895" y="1000" class="m">HTTPS POST, public hosts only</text>
+  <text x="760" y="1018" class="s">redirect: manual, 10 s timeout, optional auth header and X-Signature-256 (HMAC-SHA256)</text>
+</svg>

@@ -1,0 +1,34 @@
+{
+  "type": "credential_expiry.digest",
+  "version": 1,
+  "scan_run_id": "run_2026121018",
+  "sent_at": "2026-12-10T18:00:07.000Z",
+  "dashboard_url": "https://credential-expiry.example.com/",
+  "counts": {
+    "expired": 0,
+    "attention": 0,
+    "expiring": 0,
+    "source_failing": 1
+  },
+  "alerts": [
+    {
+      "alert_id": "alr_source001",
+      "kind": "source_failing",
+      "threshold_days": null,
+      "status": "source_failing",
+      "reason": "HTTP 403 Forbidden (code 10000: Authentication error)",
+      "resent": false,
+      "expires_at": null,
+      "days_left": null,
+      "credential": null,
+      "source": {
+        "id": "staging",
+        "label": "Acme - Staging",
+        "kind": "account",
+        "secret_name": "SCAN_TOKEN_STAGING"
+      },
+      "dashboard_url": "https://credential-expiry.example.com/sources",
+      "cloudflare_url": null
+    }
+  ]
+}

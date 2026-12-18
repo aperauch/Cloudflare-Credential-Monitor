@@ -1,0 +1,10 @@
+Subject: Cloudflare credentials: 1 source failing
+
+1 source has scan errors
+
+Source failing: Acme - Staging
+Account source · SCAN_TOKEN_STAGING
+Advanced certificates failed in 2 scans in a row: HTTP 403 Forbidden (code 10000: Authentication error)
+View sources: https://credential-expiry.example.com/sources
+
+Sent by Credential expiry monitor after the scan at 18:00 UTC. Manage notifications: https://credential-expiry.example.com/notifications

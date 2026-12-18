@@ -1,0 +1,59 @@
+Subject: Cloudflare credentials: 1 expired, 1 needs attention, 7 expiring
+
+9 credentials need action
+
+Needs attention: ci-deploy-github
+Access service token · Acme - Staging
+Leak reported by github on Dec 10, 2026 UTC · Expires Feb 10, 2027 UTC
+View in dashboard: https://credential-expiry.example.com/credentials/crd_XT8WGPJP7ZZ62FT9
+Open in Cloudflare: https://one.dash.cloudflare.com/?to=/00000000000000000000000000000002/access/service-auth/service-tokens
+
+Expired: terraform-staging
+Account API token · Acme - Staging
+Expired 3 days ago (Dec 7, 2026 UTC)
+View in dashboard: https://credential-expiry.example.com/credentials/crd_YFJ68YKFNYBA422G
+Open in Cloudflare: https://dash.cloudflare.com/00000000000000000000000000000002/api-tokens
+
+Expiring: monitoring-probe
+Access service token · Acme - Production
+Expires in 4 days (Dec 15, 2026 UTC)
+View in dashboard: https://credential-expiry.example.com/credentials/crd_1MYCET8XHTJCT8CA
+Open in Cloudflare: https://one.dash.cloudflare.com/?to=/00000000000000000000000000000001/access/service-auth/service-tokens
+
+Expiring: github-actions-deploy
+Account API token · Acme - Production
+Expires in 6 days (Dec 17, 2026 UTC)
+View in dashboard: https://credential-expiry.example.com/credentials/crd_default
+Open in Cloudflare: https://dash.cloudflare.com/00000000000000000000000000000001/api-tokens
+
+Expiring: status.acme.example
+Advanced certificate · Acme - Production · status.acme.example
+Expires in 6 days (Dec 17, 2026 UTC)
+View in dashboard: https://credential-expiry.example.com/credentials/crd_68CXYNZB1JSQW8EF
+Open in Cloudflare: https://dash.cloudflare.com/00000000000000000000000000000001/status.acme.example/ssl-tls/edge-certificates
+
+Expiring: splunk-logpush
+Account API token · Acme - Production
+Expires in 12 days (Dec 23, 2026 UTC)
+View in dashboard: https://credential-expiry.example.com/credentials/crd_M98D0HYCR0PKD9FG
+Open in Cloudflare: https://dash.cloudflare.com/00000000000000000000000000000001/api-tokens
+
+Expiring: credential-monitor-staging
+Account API token · Acme - Staging
+Expires in 12 days (Dec 23, 2026 UTC)
+View in dashboard: https://credential-expiry.example.com/credentials/crd_92A5FGXWD4WYQ1VZ
+Open in Cloudflare: https://dash.cloudflare.com/00000000000000000000000000000002/api-tokens
+
+Expiring: backup-sync
+Access service token · Acme - Staging
+Expires in 21 days (Jan 1, 2027 UTC)
+View in dashboard: https://credential-expiry.example.com/credentials/crd_MFMK689G3PPDCWX3
+Open in Cloudflare: https://one.dash.cloudflare.com/?to=/00000000000000000000000000000002/access/service-auth/service-tokens
+
+Expiring: wrangler-ci
+User API token · alex.morgan@example.com
+Expires in 25 days (Jan 5, 2027 UTC)
+View in dashboard: https://credential-expiry.example.com/credentials/crd_7TEG48V3GKE90N39
+Open in Cloudflare: https://dash.cloudflare.com/profile/api-tokens
+
+Sent by Credential expiry monitor after the scan at 18:00 UTC. Manage notifications: https://credential-expiry.example.com/notifications

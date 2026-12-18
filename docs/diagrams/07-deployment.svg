@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="852" viewBox="0 0 1400 852" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>Deploying to a new Cloudflare account</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 14px; fill: #4B5563; }
+      .h { font-size: 14.5px; font-weight: 700; fill: #111827; }
+      .ch { font-size: 12.5px; font-weight: 700; fill: #111827; }
+      .b { font-size: 12px; fill: #374151; }
+      .s { font-size: 11.5px; fill: #4B5563; }
+      .m { font-size: 10.5px; fill: #1F2937; font-family: Menlo, Consolas, monospace; }
+      .num { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+      .muted { font-size: 12px; font-weight: 700; fill: #6B7280; letter-spacing: 0.3px; }
+      .where { font-size: 10.5px; font-weight: 700; letter-spacing: 0.4px; }
+      .cli { fill: #FFFFFF; stroke: #F6821F; stroke-width: 1.4; }
+      .dash { fill: #FFFFFF; stroke: #7C3AED; stroke-width: 1.4; }
+      .verify { fill: #EAF8EF; stroke: #16A34A; stroke-width: 1.4; }
+      .prereq { fill: #F9FAFB; stroke: #D1D5DB; stroke-width: 1.2; }
+      .result { fill: #FFF5EB; stroke: #F6821F; stroke-width: 1.5; }
+      .card { fill: #F9FAFB; stroke: #E5E7EB; stroke-width: 1.2; }
+      .codebg { fill: #F3F4F6; }
+      .edge { fill: none; stroke: #4B5563; stroke-width: 1.6; }
+      .dot { fill: #F6821F; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="852" fill="#FFFFFF"/>
+  <text x="40" y="48" class="title">Deploying to a new Cloudflare account</text>
+  <text x="40" y="74" class="subtitle">npm run setup creates Access and the database before the first deploy, so the dashboard is never reachable without sign-in. RUNBOOK.md section 2 has the details.</text>
+
+  <!-- Prerequisites -->
+  <rect x="40" y="100" width="1320" height="86" rx="10" class="prereq"/>
+  <text x="58" y="124" class="muted">BEFORE YOU START</text>
+  <text x="58" y="148" class="b">• Workers Paid plan (scans need more CPU time; email to any address)</text>
+  <text x="58" y="168" class="b">• A zone on the account; the dashboard hostname has no DNS record yet</text>
+  <text x="560" y="148" class="b">• A Zero Trust organization (team domain &lt;team&gt;.cloudflareaccess.com)</text>
+  <text x="560" y="168" class="b">• Node.js 22.18 or later and npm on your computer</text>
+  <text x="1010" y="148" class="b">• Rights to edit Workers, D1, DNS,</text>
+  <text x="1010" y="168" class="b">Access, and Email Service</text>
+
+  <!-- Row 1: what you do -->
+  <g>
+    <rect x="40" y="220" width="244" height="180" rx="10" class="cli"/>
+    <circle cx="62" cy="244" r="12" class="dot"/><text x="62" y="249" class="num" text-anchor="middle">1</text>
+    <text x="82" y="249" class="h">Get the code</text>
+    <text x="56" y="272" class="where" fill="#C2410C">TERMINAL</text>
+    <rect x="56" y="282" width="212" height="26" rx="4" class="codebg"/>
+    <text x="64" y="299" class="m">npm install</text>
+    <text x="56" y="330" class="s">Copy the project folder, leaving</text>
+    <text x="56" y="346" class="s">out node_modules, .dev.vars, and</text>
+    <text x="56" y="362" class="s">another deployment's</text>
+    <text x="56" y="378" class="s">deployment.json.</text>
+
+    <rect x="309" y="220" width="244" height="180" rx="10" class="dash"/>
+    <circle cx="331" cy="244" r="12" class="dot"/><text x="331" y="249" class="num" text-anchor="middle">2</text>
+    <text x="351" y="249" class="h">Onboard the sender</text>
+    <text x="325" y="272" class="where" fill="#6D28D9">DASHBOARD · EMAIL SERVICE ONLY</text>
+    <text x="325" y="294" class="s">Compute &gt; Email Service &gt;</text>
+    <text x="325" y="310" class="s">Email Sending &gt; Onboard Domain</text>
+    <text x="325" y="334" class="s">Adds SPF, DKIM, and MX records</text>
+    <text x="325" y="350" class="s">for the sender's domain.</text>
+    <text x="325" y="366" class="s">Microsoft 365 instead? Skip this</text>
+    <text x="325" y="382" class="s">and set it up after the deploy.</text>
+
+    <rect x="578" y="220" width="244" height="180" rx="10" class="dash"/>
+    <circle cx="600" cy="244" r="12" class="dot"/><text x="600" y="249" class="num" text-anchor="middle">3</text>
+    <text x="620" y="249" class="h">Create scanning tokens</text>
+    <text x="594" y="272" class="where" fill="#6D28D9">DASHBOARD</text>
+    <text x="594" y="294" class="s">In each account to scan: Manage</text>
+    <text x="594" y="310" class="s">Account &gt; Account API Tokens &gt;</text>
+    <text x="594" y="326" class="s">Create Token, with the read</text>
+    <text x="594" y="342" class="s">permissions in RUNBOOK 4.1 and</text>
+    <text x="594" y="358" class="s">a 1-year expiry. Setup asks you</text>
+    <text x="594" y="374" class="s">to paste each one.</text>
+
+    <rect x="847" y="220" width="244" height="180" rx="10" class="cli"/>
+    <circle cx="869" cy="244" r="12" class="dot"/><text x="869" y="249" class="num" text-anchor="middle">4</text>
+    <text x="889" y="249" class="h">Sign in to cf</text>
+    <text x="863" y="272" class="where" fill="#C2410C">TERMINAL</text>
+    <rect x="863" y="282" width="212" height="26" rx="4" class="codebg"/>
+    <text x="871" y="299" class="m">npx cf auth login</text>
+    <text x="863" y="330" class="s">Approve access in the browser.</text>
+    <text x="863" y="346" class="s">If your shell exports</text>
+    <text x="863" y="362" class="s">CLOUDFLARE_API_TOKEN, cf uses</text>
+    <text x="863" y="378" class="s">it instead: unset it first.</text>
+
+    <rect x="1116" y="220" width="244" height="180" rx="10" class="cli"/>
+    <circle cx="1138" cy="244" r="12" class="dot"/><text x="1138" y="249" class="num" text-anchor="middle">5</text>
+    <text x="1158" y="249" class="h">Run setup</text>
+    <text x="1132" y="272" class="where" fill="#C2410C">TERMINAL</text>
+    <rect x="1132" y="282" width="212" height="26" rx="4" class="codebg"/>
+    <text x="1140" y="299" class="m">npm run setup</text>
+    <text x="1132" y="330" class="s">Asks for the account, hostname,</text>
+    <text x="1132" y="346" class="s">admins, who else can sign in, the</text>
+    <text x="1132" y="362" class="s">first alert address, how email is</text>
+    <text x="1132" y="378" class="s">sent, and the accounts to scan.</text>
+  </g>
+
+  <path d="M284,310 L305,310" class="edge" marker-end="url(#arrow)"/>
+  <path d="M553,310 L574,310" class="edge" marker-end="url(#arrow)"/>
+  <path d="M822,310 L843,310" class="edge" marker-end="url(#arrow)"/>
+  <path d="M1091,310 L1112,310" class="edge" marker-end="url(#arrow)"/>
+  <path d="M1238,400 L1238,422 L566,422 L566,446" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: what setup does -->
+  <g>
+    <rect x="40" y="450" width="1051" height="200" rx="10" class="cli"/>
+    <circle cx="62" cy="474" r="12" class="dot"/><text x="62" y="479" class="num" text-anchor="middle">6</text>
+    <text x="82" y="479" class="h">npm run setup does the rest</text>
+    <text x="300" y="479" class="where" fill="#C2410C">SAFE TO RUN AGAIN: IT REUSES WHAT IT FINDS AND PICKS UP WHERE IT STOPPED</text>
+
+    <rect x="56" y="500" width="158" height="132" rx="8" class="card"/>
+    <text x="68" y="522" class="ch">Access</text>
+    <text x="68" y="544" class="s">Creates the Access app</text>
+    <text x="68" y="560" class="s">and an Allow policy for</text>
+    <text x="68" y="576" class="s">the people you named,</text>
+    <text x="68" y="592" class="s">or keeps an existing</text>
+    <text x="68" y="608" class="s">one for the hostname.</text>
+
+    <rect x="228" y="500" width="158" height="132" rx="8" class="card"/>
+    <text x="240" y="522" class="ch">D1 database</text>
+    <text x="240" y="544" class="s">Creates credential-</text>
+    <text x="240" y="560" class="s">expiry-monitor, or</text>
+    <text x="240" y="576" class="s">reuses it by name.</text>
+
+    <rect x="400" y="500" width="158" height="132" rx="8" class="card"/>
+    <text x="412" y="522" class="ch">deployment.json</text>
+    <text x="412" y="544" class="s">Saves the answers and</text>
+    <text x="412" y="560" class="s">the new IDs (no secrets).</text>
+    <text x="412" y="576" class="s">cloudflare.config.ts</text>
+    <text x="412" y="592" class="s">builds the bindings</text>
+    <text x="412" y="608" class="s">from it.</text>
+
+    <rect x="572" y="500" width="158" height="132" rx="8" class="card"/>
+    <text x="584" y="522" class="ch">Secrets</text>
+    <text x="584" y="544" class="s">Generates the encryption</text>
+    <text x="584" y="560" class="s">key (kept on re-runs)</text>
+    <text x="584" y="576" class="s">and stores each</text>
+    <text x="584" y="592" class="s">scanning token as a</text>
+    <text x="584" y="608" class="s">Worker secret.</text>
+
+    <rect x="744" y="500" width="158" height="132" rx="8" class="card"/>
+    <text x="756" y="522" class="ch">Migrations, deploy</text>
+    <text x="756" y="544" class="s">Creates the tables, then</text>
+    <text x="756" y="560" class="s">deploys the Worker, its</text>
+    <text x="756" y="576" class="s">custom domain, and the</text>
+    <text x="756" y="592" class="s">6-hour Cron Trigger.</text>
+
+    <rect x="916" y="500" width="158" height="132" rx="8" class="card"/>
+    <text x="928" y="522" class="ch">Check</text>
+    <text x="928" y="544" class="s">Waits until the</text>
+    <text x="928" y="560" class="s">hostname sends visitors</text>
+    <text x="928" y="576" class="s">to Access to sign in.</text>
+
+    <rect x="1116" y="450" width="244" height="200" rx="10" class="verify"/>
+    <circle cx="1138" cy="474" r="12" class="dot"/><text x="1138" y="479" class="num" text-anchor="middle">7</text>
+    <text x="1158" y="479" class="h">Verify</text>
+    <text x="1132" y="502" class="where" fill="#15803D">BROWSER</text>
+    <text x="1132" y="524" class="s">Open https://&lt;hostname&gt; and</text>
+    <text x="1132" y="540" class="s">sign in through Access.</text>
+    <text x="1132" y="562" class="s">Sources: Scan now; check every</text>
+    <text x="1132" y="578" class="s">source is OK.</text>
+    <text x="1132" y="600" class="s">Notifications: set up Microsoft 365</text>
+    <text x="1132" y="616" class="s">if used, then Send test.</text>
+  </g>
+
+  <path d="M214,566 L226,566" class="edge" marker-end="url(#arrow)"/>
+  <path d="M386,566 L398,566" class="edge" marker-end="url(#arrow)"/>
+  <path d="M558,566 L570,566" class="edge" marker-end="url(#arrow)"/>
+  <path d="M730,566 L742,566" class="edge" marker-end="url(#arrow)"/>
+  <path d="M902,566 L914,566" class="edge" marker-end="url(#arrow)"/>
+  <path d="M1091,550 L1112,550" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Result -->
+  <rect x="40" y="682" width="1320" height="134" rx="12" class="result"/>
+  <text x="58" y="708" class="h">Result</text>
+  <text x="58" y="732" class="b">Worker on https://&lt;hostname&gt; behind Access · D1 with the schema · scans every 6 hours · alerts from your sender · logs and traces on · deployment.json saved with the code.</text>
+  <text x="58" y="756" class="b">Later changes: edit deployment.json (or run npm run setup again), then npm run deploy, which type-checks, applies new migrations, and deploys to the account in deployment.json.</text>
+  <text x="58" y="780" class="s">New or replaced scanning token: npx wrangler secret put &lt;NAME&gt; --name &lt;worker&gt;. Remove everything setup created: npm run teardown.</text>
+  <text x="58" y="802" class="s">The first scan creates the "Alert email" channel for the first alert address. The admins in deployment.json are admins from their first sign-in.</text>
+</svg>

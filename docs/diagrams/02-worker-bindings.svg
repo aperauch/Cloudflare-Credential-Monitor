@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>Worker configuration: bindings and settings</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 14px; fill: #4B5563; }
+      .h { font-size: 15px; font-weight: 700; fill: #111827; }
+      .b { font-size: 12.5px; fill: #374151; }
+      .s { font-size: 11.5px; fill: #4B5563; }
+      .m { font-size: 11px; fill: #1F2937; font-family: Menlo, Consolas, monospace; }
+      .mk { font-size: 11.5px; font-weight: 700; fill: #111827; font-family: Menlo, Consolas, monospace; }
+      .lbl { font-size: 11px; fill: #374151; font-family: Menlo, Consolas, monospace; }
+      .muted { font-size: 12px; font-weight: 700; fill: #6B7280; letter-spacing: 0.3px; }
+      .big { font-size: 19px; font-weight: 700; fill: #111827; }
+      .compute { fill: #FFF5EB; stroke: #F6821F; stroke-width: 1.5; }
+      .inner { fill: #FFFFFF; stroke: #F6821F; stroke-width: 1; }
+      .data { fill: #EAF2FF; stroke: #2563EB; stroke-width: 1.5; }
+      .sec { fill: #F3EEFF; stroke: #7C3AED; stroke-width: 1.5; }
+      .msg { fill: #EAF8EF; stroke: #16A34A; stroke-width: 1.5; }
+      .ext { fill: #F4F4F5; stroke: #71717A; stroke-width: 1.5; }
+      .obs { fill: #FEF9E7; stroke: #CA8A04; stroke-width: 1.5; }
+      .edge { fill: none; stroke: #4B5563; stroke-width: 1.6; }
+      .rule { stroke: #E5E7EB; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="860" fill="#FFFFFF"/>
+  <text x="40" y="48" class="title">Worker configuration: bindings and settings</text>
+  <text x="40" y="74" class="subtitle">Everything is declared in cloudflare.config.ts. Left: bindings the code reads as env.X. Right: how Cloudflare runs and exposes the Worker.</text>
+
+  <text x="40" y="116" class="muted">BINDINGS (env)</text>
+  <text x="900" y="116" class="muted">WORKER SETTINGS</text>
+
+  <!-- Center: Worker -->
+  <rect x="580" y="130" width="240" height="660" rx="14" class="compute"/>
+  <text x="700" y="380" class="s" text-anchor="middle">WORKER</text>
+  <text x="700" y="406" class="big" text-anchor="middle">cf-token-expiration-</text>
+  <text x="700" y="430" class="big" text-anchor="middle">notifier</text>
+  <text x="700" y="458" class="m" text-anchor="middle">worker/index.ts</text>
+  <text x="700" y="476" class="m" text-anchor="middle">compatibilityDate 2026-12-08</text>
+  <rect x="610" y="500" width="180" height="34" rx="17" class="inner"/>
+  <text x="700" y="522" class="b" text-anchor="middle">fetch(): Hono API</text>
+  <rect x="610" y="546" width="180" height="34" rx="17" class="inner"/>
+  <text x="700" y="568" class="b" text-anchor="middle">scheduled(): scan</text>
+
+  <!-- L1: D1 -->
+  <rect x="40" y="130" width="470" height="100" rx="10" class="data"/>
+  <text x="56" y="155" class="mk">DB</text>
+  <text x="80" y="155" class="h">· D1 database</text>
+  <text x="56" y="177" class="m">name: "credential-expiry-monitor"</text>
+  <text x="56" y="194" class="m">id: "&lt;database ID&gt;"</text>
+  <text x="56" y="216" class="b">All state: 17 tables. Schema in migrations/0001–0006.</text>
+
+  <!-- L2: Email -->
+  <rect x="40" y="250" width="470" height="110" rx="10" class="msg"/>
+  <text x="56" y="275" class="mk">EMAIL</text>
+  <text x="101" y="275" class="h">· Email Service (send_email), optional</text>
+  <text x="56" y="298" class="m">allowedSenderAddresses: ["alerts@&lt;domain&gt;"]</text>
+  <text x="56" y="315" class="m">allowedDestinationAddresses: ["security@&lt;domain&gt;", …]</text>
+  <text x="56" y="335" class="b">Sends to other addresses fail with E_RECIPIENT_NOT_ALLOWED.</text>
+  <text x="56" y="352" class="s">Leave it out to send only through Microsoft 365 (set on Notifications, in D1).</text>
+
+  <!-- L3: Secrets -->
+  <rect x="40" y="380" width="470" height="160" rx="10" class="sec"/>
+  <text x="56" y="405" class="h">Secrets · bindings.secret()</text>
+  <text x="56" y="430" class="mk">CHANNEL_SECRET_KEY</text>
+  <text x="56" y="447" class="s">32 random bytes, base64. AES-256-GCM key for every secret stored in D1</text>
+  <text x="56" y="471" class="mk">SCAN_TOKEN_&lt;SOURCE&gt;</text>
+  <text x="56" y="488" class="s">Read-only API token for one source (one secret per source)</text>
+  <text x="56" y="512" class="mk">DEV_ACCESS_EMAIL</text>
+  <text x="56" y="529" class="s">Development mode only (.dev.vars): skips Access on localhost</text>
+
+  <!-- L4: Variables -->
+  <rect x="40" y="560" width="470" height="230" rx="10" class="ext"/>
+  <text x="56" y="585" class="h">Variables · bindings.text() and bindings.json()</text>
+  <text x="56" y="612" class="mk">SCAN_SOURCES</text><text x="236" y="612" class="b">JSON: id, kind, accountId, label, secret</text>
+  <line x1="56" y1="623" x2="494" y2="623" class="rule"/>
+  <text x="56" y="640" class="mk">ADMIN_EMAILS</text><text x="236" y="640" class="b">Permanent admins, comma-separated</text>
+  <line x1="56" y1="651" x2="494" y2="651" class="rule"/>
+  <text x="56" y="668" class="mk">ACCESS_TEAM_DOMAIN</text><text x="236" y="668" class="b">&lt;team&gt;.cloudflareaccess.com (issuer)</text>
+  <line x1="56" y1="679" x2="494" y2="679" class="rule"/>
+  <text x="56" y="696" class="mk">ACCESS_AUD</text><text x="236" y="696" class="b">Access application AUD tag (audience)</text>
+  <line x1="56" y1="707" x2="494" y2="707" class="rule"/>
+  <text x="56" y="724" class="mk">APP_URL</text><text x="236" y="724" class="b">Dashboard URL used in alert links</text>
+  <line x1="56" y1="735" x2="494" y2="735" class="rule"/>
+  <text x="56" y="752" class="mk">ALERT_FROM(_NAME)</text><text x="236" y="752" class="b">Email Service sender and name (optional)</text>
+  <line x1="56" y1="763" x2="494" y2="763" class="rule"/>
+  <text x="56" y="780" class="mk">DEFAULT_ALERT_RECIPIENT</text><text x="236" y="780" class="b">Seeds the "Alert email" channel once</text>
+
+  <!-- Right cards -->
+  <rect x="890" y="130" width="470" height="120" rx="10" class="sec"/>
+  <text x="906" y="155" class="h">Routing and exposure</text>
+  <text x="906" y="178" class="m">domains: ["notifier.&lt;domain&gt;"]</text>
+  <text x="906" y="196" class="s">Custom domain: Cloudflare creates the DNS record and certificate</text>
+  <text x="906" y="218" class="m">workersDev: false, previewUrls: false</text>
+  <text x="906" y="236" class="s">Only the custom domain (behind Access) serves the app</text>
+
+  <rect x="890" y="270" width="470" height="120" rx="10" class="compute"/>
+  <text x="906" y="295" class="h">Static assets (Vite client build)</text>
+  <text x="906" y="318" class="m">notFoundHandling: "single-page-application"</text>
+  <text x="906" y="335" class="m">runWorkerFirst: ["/api/*"]</text>
+  <text x="906" y="357" class="s">Every other path is a file or index.html, without running the Worker</text>
+  <text x="906" y="376" class="s">public/_headers: HSTS, nosniff, X-Frame-Options DENY</text>
+
+  <rect x="890" y="410" width="470" height="100" rx="10" class="compute"/>
+  <text x="906" y="435" class="h">Triggers</text>
+  <text x="906" y="458" class="m">triggers.scheduled({ schedule: "0 */6 * * *" })</text>
+  <text x="906" y="480" class="s">Cron → scheduled(): full scan every 6 hours (UTC)</text>
+  <text x="906" y="497" class="s">HTTP on the custom domain → fetch() for /api/*</text>
+
+  <rect x="890" y="530" width="470" height="110" rx="10" class="obs"/>
+  <text x="906" y="555" class="h">Observability</text>
+  <text x="906" y="578" class="m">observability: { enabled: true, traces: { enabled: true } }</text>
+  <text x="906" y="600" class="s">Workers Logs: JSON events from worker/log.ts</text>
+  <text x="906" y="617" class="s">Traces of fetch, D1, and email calls · source maps uploaded</text>
+
+  <rect x="890" y="660" width="470" height="130" rx="10" class="ext"/>
+  <text x="906" y="685" class="h">Build and deploy</text>
+  <text x="906" y="708" class="m">npm run deploy  →  tsc -b &amp;&amp; cf deploy</text>
+  <text x="906" y="730" class="s">Vite + @cloudflare/vite-plugin builds the Worker and the assets</text>
+  <text x="906" y="747" class="s">accountId in cloudflare.config.ts picks the target account</text>
+  <text x="906" y="764" class="s">Env types: .cloudflare/types (npm run types)</text>
+
+  <!-- Connectors -->
+  <path d="M510,180 L576,180" class="edge" marker-end="url(#arrow)"/>
+  <text x="518" y="172" class="lbl">env.DB</text>
+  <path d="M510,305 L576,305" class="edge" marker-end="url(#arrow)"/>
+  <text x="518" y="297" class="lbl">env.EMAIL</text>
+  <path d="M510,460 L576,460" class="edge" marker-end="url(#arrow)"/>
+  <text x="518" y="452" class="lbl">secrets</text>
+  <path d="M510,675 L576,675" class="edge" marker-end="url(#arrow)"/>
+  <text x="518" y="667" class="lbl">vars</text>
+
+  <path d="M886,190 L824,190" class="edge" marker-end="url(#arrow)"/>
+  <path d="M886,330 L824,330" class="edge" marker-end="url(#arrow)"/>
+  <path d="M886,460 L824,460" class="edge" marker-end="url(#arrow)"/>
+  <path d="M824,585 L886,585" class="edge" marker-end="url(#arrow)"/>
+  <path d="M886,725 L824,725" class="edge" marker-end="url(#arrow)"/>
+
+  <text x="40" y="828" class="s">Account source: a secret declared with bindings.secret() plus a SCAN_SOURCES entry, then deploy. User tokens: pasted on Sources, no deploy. New Email Service recipient: allowedDestinationAddresses, then deploy.</text>
+</svg>

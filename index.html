@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Credential expiry monitor</title>
+    <script>
+      // Set the color mode before first paint to avoid a light flash in dark mode.
+      (function () {
+        var mode = null;
+        try {
+          mode = sessionStorage.getItem("cem.theme");
+        } catch (e) {}
+        if (mode !== "light" && mode !== "dark") {
+          mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-mode", mode);
+        document.documentElement.style.colorScheme = mode;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root" class="isolate"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

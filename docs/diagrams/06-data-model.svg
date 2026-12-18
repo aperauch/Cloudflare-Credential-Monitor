@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1200" viewBox="0 0 1400 1200" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>D1 data model: credential-expiry-monitor</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 14px; fill: #4B5563; }
+      .tname { font-size: 13px; font-weight: 700; fill: #111827; font-family: Menlo, Consolas, monospace; }
+      .col { font-size: 11px; fill: #1F2937; font-family: Menlo, Consolas, monospace; }
+      .tag { font-size: 10.5px; fill: #6B7280; }
+      .pk { font-size: 10.5px; font-weight: 700; fill: #B45309; }
+      .fk { font-size: 10.5px; font-weight: 700; fill: #2563EB; }
+      .enc { font-size: 10.5px; font-weight: 700; fill: #7C3AED; }
+      .h { font-size: 14px; font-weight: 700; fill: #111827; }
+      .s { font-size: 11.5px; fill: #4B5563; }
+      .muted { font-size: 12px; font-weight: 700; fill: #6B7280; letter-spacing: 0.3px; }
+      .rel { fill: none; stroke: #6B7280; stroke-width: 1.3; }
+    </style>
+  </defs>
+  <rect width="1400" height="1200" fill="#FFFFFF"/>
+  <text x="40" y="48" class="title">D1 data model: credential-expiry-monitor</text>
+  <text x="40" y="74" class="subtitle">20 tables from migrations/0001–0007. Times are ISO 8601 strings in UTC. JSON columns keep snapshots, so history survives renames and deletes.</text>
+  <g id="t-credentials">
+    <rect x="40" y="120" width="300" height="301" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+    <path d="M40,128 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#EAF2FF" stroke="#2563EB" stroke-width="1.4"/>
+    <text x="52" y="140" class="tname">credentials</text>
+    <text x="52" y="171" class="col">id</text>
+    <text x="328" y="171" class="pk" text-anchor="end">PK</text>
+    <text x="52" y="188" class="col">type</text>
+    <text x="52" y="205" class="col">cloudflare_id</text>
+    <text x="52" y="222" class="col">scope_kind · scope_id · scope_label</text>
+    <text x="52" y="239" class="col">account_id · zone_id · zone_name</text>
+    <text x="52" y="256" class="col">source_id</text>
+    <text x="328" y="256" class="fk" text-anchor="end">→ source_state</text>
+    <text x="52" y="273" class="col">name · identifier · owner</text>
+    <text x="52" y="290" class="col">expires_at · last_used_at · created_at</text>
+    <text x="52" y="307" class="col">cloudflare_state</text>
+    <text x="52" y="324" class="col">details</text>
+    <text x="328" y="324" class="tag" text-anchor="end">JSON</text>
+    <text x="52" y="341" class="col">search_text</text>
+    <text x="52" y="358" class="col">first_seen_at · last_seen_at</text>
+    <text x="52" y="375" class="col">removed_at · removed_reason</text>
+    <text x="52" y="392" class="col">not_refreshed · attention_since</text>
+    <text x="52" y="409" class="col">UNIQUE (type, scope_id, cloudflare_id)</text>
+  </g>
+  <g id="t-mutes">
+    <rect x="40" y="470" width="300" height="131" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+    <path d="M40,478 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#EAF2FF" stroke="#2563EB" stroke-width="1.4"/>
+    <text x="52" y="490" class="tname">mutes</text>
+    <text x="52" y="521" class="col">credential_id</text>
+    <text x="328" y="521" text-anchor="end"><tspan class="pk">PK&#160;</tspan><tspan class="fk">→ credentials</tspan></text>
+    <text x="52" y="538" class="col">muted_by · muted_at</text>
+    <text x="52" y="555" class="col">reason · note</text>
+    <text x="52" y="572" class="col">until</text>
+    <text x="52" y="589" class="col">expires_at_snapshot</text>
+  </g>
+  <g id="t-settings">
+    <rect x="40" y="620" width="300" height="97" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+    <path d="M40,628 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#F3EEFF" stroke="#7C3AED" stroke-width="1.4"/>
+    <text x="52" y="640" class="tname">settings</text>
+    <text x="52" y="671" class="col">key</text>
+    <text x="328" y="671" class="pk" text-anchor="end">PK</text>
+    <text x="52" y="688" class="col">value</text>
+    <text x="328" y="688" class="tag" text-anchor="end">JSON</text>
+    <text x="52" y="705" class="col">updated_by · updated_at</text>
+  </g>
+  <g id="t-admins">
+    <rect x="40" y="735" width="300" height="80" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+    <path d="M40,743 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#F3EEFF" stroke="#7C3AED" stroke-width="1.4"/>
+    <text x="52" y="755" class="tname">admins</text>
+    <text x="52" y="786" class="col">email</text>
+    <text x="328" y="786" class="pk" text-anchor="end">PK</text>
+    <text x="52" y="803" class="col">added_by · added_at</text>
+  </g>
+  <g id="t-users">
+    <rect x="40" y="833" width="300" height="80" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+    <path d="M40,841 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#F3EEFF" stroke="#7C3AED" stroke-width="1.4"/>
+    <text x="52" y="853" class="tname">users</text>
+    <text x="52" y="884" class="col">email</text>
+    <text x="328" y="884" class="pk" text-anchor="end">PK</text>
+    <text x="52" y="901" class="col">first_seen_at · last_seen_at</text>
+  </g>
+  <g id="t-alerts">
+    <rect x="380" y="120" width="300" height="216" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.4"/>
+    <path d="M380,128 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#EAF8EF" stroke="#16A34A" stroke-width="1.4"/>
+    <text x="392" y="140" class="tname">alerts</text>
+    <text x="392" y="171" class="col">id</text>
+    <text x="668" y="171" class="pk" text-anchor="end">PK</text>
+    <text x="392" y="188" class="col">dedupe_key</text>
+    <text x="668" y="188" class="pk" text-anchor="end">UNIQUE</text>
+    <text x="392" y="205" class="col">created_at · kind</text>
+    <text x="392" y="222" class="col">credential_id</text>
+    <text x="668" y="222" class="fk" text-anchor="end">→ credentials</text>
+    <text x="392" y="239" class="col">source_id</text>
+    <text x="668" y="239" class="fk" text-anchor="end">→ source_state</text>
+    <text x="392" y="256" class="col">threshold_days · expires_at</text>
+    <text x="392" y="273" class="col">skip_reason · superseded_by</text>
+    <text x="392" y="290" class="col">reason · final_error</text>
+    <text x="392" y="307" class="col">subject</text>
+    <text x="668" y="307" class="tag" text-anchor="end">JSON snapshot</text>
+    <text x="392" y="324" class="col">run_id</text>
+    <text x="668" y="324" class="fk" text-anchor="end">→ scan_runs</text>
+  </g>
+  <g id="t-alert_deliveries">
+    <rect x="380" y="360" width="300" height="131" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.4"/>
+    <path d="M380,368 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#EAF8EF" stroke="#16A34A" stroke-width="1.4"/>
+    <text x="392" y="380" class="tname">alert_deliveries</text>
+    <text x="392" y="411" class="col">alert_id</text>
+    <text x="668" y="411" text-anchor="end"><tspan class="pk">PK&#160;</tspan><tspan class="fk">→ alerts</tspan></text>
+    <text x="392" y="428" class="col">channel_id</text>
+    <text x="668" y="428" text-anchor="end"><tspan class="pk">PK&#160;</tspan><tspan class="fk">→ channels</tspan></text>
+    <text x="392" y="445" class="col">channel_name · status</text>
+    <text x="392" y="462" class="col">error · attempted_at</text>
+    <text x="392" y="479" class="col">attempts · gave_up</text>
+  </g>
+  <g id="t-channels">
+    <rect x="380" y="525" width="300" height="233" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.4"/>
+    <path d="M380,533 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#EAF8EF" stroke="#16A34A" stroke-width="1.4"/>
+    <text x="392" y="545" class="tname">channels</text>
+    <text x="392" y="576" class="col">id</text>
+    <text x="668" y="576" class="pk" text-anchor="end">PK</text>
+    <text x="392" y="593" class="col">name · type · enabled</text>
+    <text x="392" y="610" class="col">recipients</text>
+    <text x="668" y="610" class="tag" text-anchor="end">JSON</text>
+    <text x="392" y="627" class="col">webhook_url</text>
+    <text x="668" y="627" class="enc" text-anchor="end">encrypted</text>
+    <text x="392" y="644" class="col">webhook_url_display</text>
+    <text x="392" y="661" class="col">auth_header_name</text>
+    <text x="392" y="678" class="col">auth_header_value</text>
+    <text x="668" y="678" class="enc" text-anchor="end">encrypted</text>
+    <text x="392" y="695" class="col">signing_secret</text>
+    <text x="668" y="695" class="enc" text-anchor="end">encrypted</text>
+    <text x="392" y="712" class="col">last_delivery</text>
+    <text x="668" y="712" class="tag" text-anchor="end">JSON</text>
+    <text x="392" y="729" class="col">created_at · updated_by · updated_at</text>
+    <text x="392" y="746" class="col">deleted_at</text>
+    <text x="668" y="746" class="tag" text-anchor="end">soft delete</text>
+  </g>
+  <g id="t-scan_runs">
+    <rect x="720" y="120" width="300" height="165" rx="8" fill="#FFFFFF" stroke="#F6821F" stroke-width="1.4"/>
+    <path d="M720,128 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#FFF5EB" stroke="#F6821F" stroke-width="1.4"/>
+    <text x="732" y="140" class="tname">scan_runs</text>
+    <text x="732" y="171" class="col">id</text>
+    <text x="1008" y="171" class="pk" text-anchor="end">PK</text>
+    <text x="732" y="188" class="col">trigger · triggered_by · scope</text>
+    <text x="732" y="205" class="col">started_at · finished_at</text>
+    <text x="732" y="222" class="col">heartbeat_at</text>
+    <text x="732" y="239" class="col">status</text>
+    <text x="732" y="256" class="col">credentials_found · alerts_sent</text>
+    <text x="732" y="273" class="col">error_count</text>
+  </g>
+  <g id="t-scan_errors">
+    <rect x="720" y="300" width="300" height="148" rx="8" fill="#FFFFFF" stroke="#F6821F" stroke-width="1.4"/>
+    <path d="M720,308 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#FFF5EB" stroke="#F6821F" stroke-width="1.4"/>
+    <text x="732" y="320" class="tname">scan_errors</text>
+    <text x="732" y="351" class="col">run_id</text>
+    <text x="1008" y="351" text-anchor="end"><tspan class="pk">PK&#160;</tspan><tspan class="fk">→ scan_runs</tspan></text>
+    <text x="732" y="368" class="col">seq</text>
+    <text x="1008" y="368" class="pk" text-anchor="end">PK</text>
+    <text x="732" y="385" class="col">source_id · source_label</text>
+    <text x="732" y="402" class="col">scope · resource</text>
+    <text x="732" y="419" class="col">http_status · message</text>
+    <text x="732" y="436" class="col">hint · secret_name</text>
+  </g>
+  <g id="t-source_state">
+    <rect x="720" y="482" width="300" height="131" rx="8" fill="#FFFFFF" stroke="#F6821F" stroke-width="1.4"/>
+    <path d="M720,490 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#FFF5EB" stroke="#F6821F" stroke-width="1.4"/>
+    <text x="732" y="502" class="tname">source_state</text>
+    <text x="732" y="533" class="col">source_id</text>
+    <text x="1008" y="533" class="pk" text-anchor="end">PK</text>
+    <text x="732" y="550" class="col">status · consecutive_failures</text>
+    <text x="732" y="567" class="col">first_failed_run</text>
+    <text x="732" y="584" class="col">last_scanned_at · last_run_id</text>
+    <text x="732" y="601" class="col">state</text>
+    <text x="1008" y="601" class="tag" text-anchor="end">JSON</text>
+  </g>
+  <g id="t-audit_log">
+    <rect x="720" y="645" width="300" height="114" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+    <path d="M720,653 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#F3EEFF" stroke="#7C3AED" stroke-width="1.4"/>
+    <text x="732" y="665" class="tname">audit_log</text>
+    <text x="732" y="696" class="col">id</text>
+    <text x="1008" y="696" class="pk" text-anchor="end">PK</text>
+    <text x="732" y="713" class="col">at · actor</text>
+    <text x="732" y="730" class="col">action · target</text>
+    <text x="732" y="747" class="col">detail</text>
+    <text x="1008" y="747" class="tag" text-anchor="end">JSON</text>
+  </g>
+  <g id="t-token_usage_hourly">
+    <rect x="1060" y="120" width="300" height="114" rx="8" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.4"/>
+    <path d="M1060,128 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#FEF9E7" stroke="#CA8A04" stroke-width="1.4"/>
+    <text x="1072" y="140" class="tname">token_usage_hourly</text>
+    <text x="1072" y="171" class="col">token_id · account_id · hour</text>
+    <text x="1348" y="171" class="pk" text-anchor="end">PK</text>
+    <text x="1072" y="188" class="col">ip · client</text>
+    <text x="1348" y="188" class="pk" text-anchor="end">PK</text>
+    <text x="1072" y="205" class="col">requests · errors</text>
+    <text x="1072" y="222" class="col">last_at</text>
+  </g>
+  <g id="t-token_usage_events">
+    <rect x="1060" y="262" width="300" height="131" rx="8" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.4"/>
+    <path d="M1060,270 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#FEF9E7" stroke="#CA8A04" stroke-width="1.4"/>
+    <text x="1072" y="282" class="tname">token_usage_events</text>
+    <text x="1072" y="313" class="col">id</text>
+    <text x="1348" y="313" class="pk" text-anchor="end">PK, audit event</text>
+    <text x="1072" y="330" class="col">token_id · account_id</text>
+    <text x="1072" y="347" class="col">at · ip · ray_id</text>
+    <text x="1072" y="364" class="col">method · path · status</text>
+    <text x="1072" y="381" class="col">user_agent · action · result</text>
+  </g>
+  <g id="t-usage_sync">
+    <rect x="1060" y="421" width="300" height="131" rx="8" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.4"/>
+    <path d="M1060,429 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#FEF9E7" stroke="#CA8A04" stroke-width="1.4"/>
+    <text x="1072" y="441" class="tname">usage_sync</text>
+    <text x="1072" y="472" class="col">account_id</text>
+    <text x="1348" y="472" class="pk" text-anchor="end">PK</text>
+    <text x="1072" y="489" class="col">synced_through</text>
+    <text x="1072" y="506" class="col">ok · error · http_status</text>
+    <text x="1072" y="523" class="col">partial · updated_at</text>
+    <text x="1072" y="540" class="col">actors_backfilled · oauth_backfilled</text>
+  </g>
+  <g id="t-token_actors">
+    <rect x="1060" y="574" width="300" height="114" rx="8" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.4"/>
+    <path d="M1060,582 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#FEF9E7" stroke="#CA8A04" stroke-width="1.4"/>
+    <text x="1072" y="594" class="tname">token_actors</text>
+    <text x="1072" y="625" class="col">token_id · account_id</text>
+    <text x="1348" y="625" class="pk" text-anchor="end">PK</text>
+    <text x="1072" y="642" class="col">actor_type · actor_email</text>
+    <text x="1072" y="659" class="col">token_name</text>
+    <text x="1072" y="676" class="col">last_seen_at</text>
+  </g>
+  <g id="t-oauth_activity_hourly">
+    <rect x="380" y="782" width="300" height="116" rx="8" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.4"/>
+    <path d="M380,790 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#FEF9E7" stroke="#CA8A04" stroke-width="1.4"/>
+    <text x="392" y="802" class="tname">oauth_activity_hourly</text>
+    <text x="392" y="833" class="col">account_id · user_id · hour</text>
+    <text x="668" y="833" class="pk" text-anchor="end">PK</text>
+    <text x="392" y="850" class="col">ip · client</text>
+    <text x="668" y="850" class="pk" text-anchor="end">PK</text>
+    <text x="392" y="867" class="col">requests · changes · errors</text>
+    <text x="392" y="884" class="col">last_at</text>
+  </g>
+  <g id="t-oauth_users">
+    <rect x="380" y="918" width="300" height="82" rx="8" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.4"/>
+    <path d="M380,926 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#FEF9E7" stroke="#CA8A04" stroke-width="1.4"/>
+    <text x="392" y="938" class="tname">oauth_users</text>
+    <text x="392" y="969" class="col">account_id · user_id</text>
+    <text x="668" y="969" class="pk" text-anchor="end">PK</text>
+    <text x="392" y="986" class="col">email · last_seen_at</text>
+  </g>
+  <g id="t-oauth_events">
+    <rect x="380" y="1020" width="300" height="133" rx="8" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.4"/>
+    <path d="M380,1028 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#FEF9E7" stroke="#CA8A04" stroke-width="1.4"/>
+    <text x="392" y="1040" class="tname">oauth_events</text>
+    <text x="392" y="1071" class="col">id</text>
+    <text x="668" y="1071" class="pk" text-anchor="end">PK, audit event</text>
+    <text x="392" y="1088" class="col">account_id · user_id · at</text>
+    <text x="392" y="1105" class="col">ip · method · path · status</text>
+    <text x="392" y="1122" class="col">user_agent · action</text>
+    <text x="392" y="1139" class="col">action_type · result</text>
+  </g>
+  <g id="t-user_sources">
+    <rect x="720" y="780" width="300" height="148" rx="8" fill="#FFFFFF" stroke="#F6821F" stroke-width="1.4"/>
+    <path d="M720,788 a8,8 0 0 1 8,-8 h284 a8,8 0 0 1 8,8 v22 h-300 z" fill="#FFF5EB" stroke="#F6821F" stroke-width="1.4"/>
+    <text x="732" y="800" class="tname">user_sources</text>
+    <text x="732" y="831" class="col">id</text>
+    <text x="1008" y="831" class="pk" text-anchor="end">PK = source_id</text>
+    <text x="732" y="848" class="col">cloudflare_user_id</text>
+    <text x="1008" y="848" class="pk" text-anchor="end">UNIQUE</text>
+    <text x="732" y="865" class="col">email · token_id</text>
+    <text x="732" y="882" class="col">token_value</text>
+    <text x="1008" y="882" class="enc" text-anchor="end">encrypted</text>
+    <text x="732" y="899" class="col">added_by · added_at</text>
+    <text x="732" y="916" class="col">updated_by · updated_at</text>
+  </g>
+  <path d="M190,470 L190,425" class="rel" marker-end="url(#arrow)"/>
+  <path d="M530,360 L530,340" class="rel" marker-end="url(#arrow)"/>
+  <path d="M600,491 L600,521" class="rel" marker-end="url(#arrow)"/>
+  <path d="M870,300 L870,289" class="rel" marker-end="url(#arrow)"/>
+  <path d="M380,218 L360,218 L360,167 L344,167" class="rel" marker-end="url(#arrow)"/>
+  <path d="M680,320 L694,320 L694,167 L716,167" class="rel" marker-end="url(#arrow)"/>
+  <path d="M680,235 L706,235 L706,529 L716,529" class="rel" marker-end="url(#arrow)"/>
+  <rect x="1060" y="716" width="300" height="432" rx="10" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="1076" y="742" class="h">Notes</text>
+  <text x="1076" y="766" class="s">IDs: crd_, alr_, chn_, run_, and usr_</text>
+  <text x="1076" y="782" class="s">prefixes. A credential ID is derived from its</text>
+  <text x="1076" y="798" class="s">type and Cloudflare ID, so it&#x27;s stable.</text>
+  <text x="1076" y="830" class="s">encrypted: AES-256-GCM with the</text>
+  <text x="1076" y="846" class="s">CHANNEL_SECRET_KEY Worker secret. Never</text>
+  <text x="1076" y="862" class="s">returned; webhooks show scheme and host.</text>
+  <text x="1076" y="894" class="s">Token usage and token_actors join</text>
+  <text x="1076" y="910" class="s">credentials on token_id = cloudflare_id.</text>
+  <text x="1076" y="942" class="s">Retention: scan runs 90 days, alerts 365</text>
+  <text x="1076" y="958" class="s">days, removed credentials 30 days, audit</text>
+  <text x="1076" y="974" class="s">log 365 days, token usage, actors, and OAuth</text>
+  <text x="1076" y="990" class="s">sign-ins 8 days.</text>
+  <text x="1076" y="1022" class="s">settings keys: thresholds,</text>
+  <text x="1076" y="1038" class="s">sourceFailureAlerts, seeded.</text>
+  <text x="1076" y="1072" class="muted">LEGEND</text>
+  <rect x="1076" y="1076" width="12" height="12" rx="2" fill="#EAF2FF" stroke="#2563EB"/>
+  <text x="1094" y="1086" class="s">Inventory</text>
+  <rect x="1216" y="1076" width="12" height="12" rx="2" fill="#EAF8EF" stroke="#16A34A"/>
+  <text x="1234" y="1086" class="s">Alerts and channels</text>
+  <rect x="1076" y="1094" width="12" height="12" rx="2" fill="#FFF5EB" stroke="#F6821F"/>
+  <text x="1094" y="1104" class="s">Scans and sources</text>
+  <rect x="1216" y="1094" width="12" height="12" rx="2" fill="#FEF9E7" stroke="#CA8A04"/>
+  <text x="1234" y="1104" class="s">Token usage, OAuth</text>
+  <rect x="1076" y="1112" width="12" height="12" rx="2" fill="#F3EEFF" stroke="#7C3AED"/>
+  <text x="1094" y="1122" class="s">Admins, settings, audit</text>
+  <text x="40" y="1180" class="s"><tspan class="pk">PK</tspan> primary key · <tspan class="fk">→ table</tspan> references that table · arrows point from the referencing column to the referenced table · <tspan class="enc">encrypted</tspan> stored encrypted</text>
+</svg>

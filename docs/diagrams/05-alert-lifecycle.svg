@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <title>Alert lifecycle: from a scan result to a delivered message</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4B5563"/>
+    </marker>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 14px; fill: #4B5563; }
+      .h { font-size: 15px; font-weight: 700; fill: #111827; }
+      .h2 { font-size: 13.5px; font-weight: 700; fill: #111827; }
+      .b { font-size: 12.5px; fill: #374151; }
+      .s { font-size: 11.5px; fill: #4B5563; }
+      .m { font-size: 10.5px; fill: #4B5563; font-family: Menlo, Consolas, monospace; }
+      .lbl { font-size: 11.5px; font-weight: 600; fill: #374151; }
+      .muted { font-size: 12px; font-weight: 700; fill: #6B7280; letter-spacing: 0.3px; }
+      .cond { fill: #FFF5EB; stroke: #F6821F; stroke-width: 1.4; }
+      .none { fill: #FFFFFF; stroke: #9CA3AF; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .pending { fill: #EAF2FF; stroke: #2563EB; stroke-width: 1.6; }
+      .skipped { fill: #F4F4F5; stroke: #71717A; stroke-width: 1.4; }
+      .sent { fill: #EAF8EF; stroke: #16A34A; stroke-width: 1.6; }
+      .failed { fill: #FEF2F2; stroke: #DC2626; stroke-width: 1.6; }
+      .partial { fill: #FFF7ED; stroke: #EA580C; stroke-width: 1.4; }
+      .note { fill: #F3EEFF; stroke: #7C3AED; stroke-width: 1.2; }
+      .panel { fill: #F9FAFB; stroke: #E5E7EB; stroke-width: 1; }
+      .edge { fill: none; stroke: #4B5563; stroke-width: 1.6; }
+      .dashed { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="860" fill="#FFFFFF"/>
+  <text x="40" y="48" class="title">Alert lifecycle: from a scan result to a delivered message</text>
+  <text x="40" y="74" class="subtitle">Alert rows are written to D1 before anything is sent, so a crash can't lose or duplicate an alert. Each channel gets at most one digest per scan.</text>
+
+  <text x="40" y="116" class="muted">1  WHAT THE SCAN FINDS</text>
+  <text x="430" y="116" class="muted">2  ALERT ROW (alerts)</text>
+  <text x="860" y="116" class="muted">3  DELIVERY PER CHANNEL (alert_deliveries)</text>
+
+  <!-- Conditions -->
+  <rect x="40" y="134" width="300" height="88" rx="10" class="cond"/>
+  <text x="56" y="158" class="h2">Threshold reached</text>
+  <text x="56" y="178" class="s">Days left ≤ a selected threshold, such as</text>
+  <text x="56" y="194" class="s">30, 14, 7, or 1 days (Notifications)</text>
+  <text x="56" y="212" class="m">key: credential · T · expiry date</text>
+
+  <rect x="40" y="236" width="300" height="80" rx="10" class="cond"/>
+  <text x="56" y="260" class="h2">Expired</text>
+  <text x="56" y="280" class="s">The expiry date has passed</text>
+  <text x="56" y="304" class="m">key: credential · 0 · expiry date</text>
+
+  <rect x="40" y="330" width="300" height="88" rx="10" class="cond"/>
+  <text x="56" y="354" class="h2">Needs attention</text>
+  <text x="56" y="374" class="s">Leaked service token, or certificate renewal</text>
+  <text x="56" y="390" class="s">failing or timed out. Sent right away.</text>
+  <text x="56" y="408" class="m">key: credential · attention · episode</text>
+
+  <rect x="40" y="432" width="300" height="80" rx="10" class="cond"/>
+  <text x="56" y="456" class="h2">Source failing</text>
+  <text x="56" y="476" class="s">2 failed scans in a row (setting on by default)</text>
+  <text x="56" y="500" class="m">key: source · first failed run</text>
+
+  <rect x="40" y="540" width="300" height="104" rx="10" class="none"/>
+  <text x="56" y="564" class="h2">No alert</text>
+  <text x="56" y="584" class="s">Muted or disabled credentials (a leak report</text>
+  <text x="56" y="600" class="s">still alerts). OK, Renewing, and No expiry.</text>
+  <text x="56" y="620" class="s">A mute ends on its date or when the credential</text>
+  <text x="56" y="636" class="s">gets a new expiry date.</text>
+
+  <!-- Bus into Pending -->
+  <path d="M340,186 L385,186" class="edge"/>
+  <path d="M340,276 L385,276" class="edge"/>
+  <path d="M340,374 L385,374" class="edge"/>
+  <path d="M340,472 L385,472" class="edge"/>
+  <path d="M385,186 L385,472" class="edge"/>
+  <path d="M385,330 L426,330" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Alert rows -->
+  <rect x="430" y="132" width="310" height="76" rx="10" class="skipped"/>
+  <text x="446" y="156" class="h2">Skipped: superseded</text>
+  <text x="446" y="176" class="s">A smaller threshold came due in the same</text>
+  <text x="446" y="192" class="s">scan, or was already sent for this expiry</text>
+  <path d="M340,152 L426,152" class="edge" marker-end="url(#arrow)"/>
+  <text x="350" y="146" class="s">larger T</text>
+
+  <rect x="430" y="280" width="310" height="100" rx="14" class="pending"/>
+  <text x="446" y="306" class="h">Pending</text>
+  <text x="446" y="328" class="b">Waiting for the next digest. Goes out</text>
+  <text x="446" y="346" class="b">in the next scan's digest, or when a</text>
+  <text x="446" y="364" class="b">channel is turned on.</text>
+
+  <rect x="430" y="428" width="250" height="76" rx="10" class="skipped"/>
+  <text x="446" y="452" class="h2">Skipped: renewed</text>
+  <text x="446" y="472" class="s">New expiry date before the alert</text>
+  <text x="446" y="488" class="s">was delivered</text>
+  <path d="M555,380 L555,424" class="edge" marker-end="url(#arrow)"/>
+
+  <rect x="430" y="540" width="310" height="76" rx="10" class="failed"/>
+  <text x="446" y="564" class="h2">Failed: No channel was on</text>
+  <text x="446" y="584" class="s">No channel was turned on for 7 days,</text>
+  <text x="446" y="600" class="s">so it never went out</text>
+  <path d="M715,380 L715,536" class="edge" marker-end="url(#arrow)"/>
+  <text x="724" y="456" class="s">7 days,</text>
+  <text x="724" y="471" class="s">no channel</text>
+
+  <!-- Deliveries -->
+  <path d="M740,330 L856,330" class="edge" marker-end="url(#arrow)"/>
+  <text x="750" y="320" class="lbl">digest built</text>
+  <text x="750" y="350" class="s">one row per</text>
+  <text x="750" y="365" class="s">enabled channel</text>
+
+  <rect x="860" y="290" width="180" height="80" rx="14" class="pending"/>
+  <text x="876" y="316" class="h">Pending</text>
+  <text x="876" y="338" class="s">Claimed before the send,</text>
+  <text x="876" y="354" class="s">so a crash is visible</text>
+
+  <rect x="1110" y="160" width="250" height="90" rx="14" class="sent"/>
+  <text x="1126" y="186" class="h">Sent</text>
+  <text x="1126" y="208" class="s">Email accepted by Email Service or</text>
+  <text x="1126" y="224" class="s">Microsoft Graph, or a webhook 2xx</text>
+  <path d="M1040,310 L1060,310 L1060,205 L1106,205" class="edge" marker-end="url(#arrow)"/>
+
+  <rect x="1110" y="390" width="250" height="90" rx="14" class="failed"/>
+  <text x="1126" y="416" class="h">Failed</text>
+  <text x="1126" y="438" class="s">Error saved, for example "HTTP 401</text>
+  <text x="1126" y="454" class="s">Unauthorized" or "Timed out after 10 s"</text>
+  <path d="M1040,350 L1080,350 L1080,425 L1106,425" class="edge" marker-end="url(#arrow)"/>
+
+  <path d="M1110,465 L950,465 L950,374" class="edge dashed" marker-end="url(#arrow)"/>
+  <text x="962" y="442" class="s">retried in each scan's digest</text>
+  <text x="962" y="457" class="s">while under 7 days old</text>
+
+  <rect x="1110" y="560" width="250" height="76" rx="14" class="skipped"/>
+  <text x="1126" y="586" class="h">Gave up</text>
+  <text x="1126" y="608" class="s">"Gave up after 7 days". No more</text>
+  <text x="1126" y="624" class="s">retries; still listed in history.</text>
+  <path d="M1235,480 L1235,556" class="edge" marker-end="url(#arrow)"/>
+  <text x="1244" y="524" class="s">after 7 days</text>
+
+  <rect x="830" y="530" width="220" height="80" rx="10" class="note"/>
+  <text x="846" y="554" class="h2">Retry failed deliveries</text>
+  <text x="846" y="574" class="s">Admins, on Alert history: resends</text>
+  <text x="846" y="590" class="s">every failure under 7 days old now</text>
+  <path d="M890,530 L890,374" class="edge" marker-end="url(#arrow)"/>
+
+  <!-- Status legend -->
+  <rect x="40" y="680" width="1320" height="150" rx="12" class="panel"/>
+  <text x="60" y="708" class="h">Alert status in Alert history (worked out from the deliveries, first match wins)</text>
+
+  <rect x="60" y="726" width="230" height="84" rx="10" class="skipped"/>
+  <text x="76" y="750" class="h2">Skipped</text>
+  <text x="76" y="770" class="s">Superseded or renewed.</text>
+  <text x="76" y="786" class="s">No deliveries. Shown as "Not sent".</text>
+
+  <rect x="310" y="726" width="230" height="84" rx="10" class="pending"/>
+  <text x="326" y="750" class="h2">Pending</text>
+  <text x="326" y="770" class="s">A delivery is pending, or no channel</text>
+  <text x="326" y="786" class="s">has had it yet (under 7 days)</text>
+
+  <rect x="560" y="726" width="230" height="84" rx="10" class="sent"/>
+  <text x="576" y="750" class="h2">Sent</text>
+  <text x="576" y="770" class="s">Every channel's delivery was sent</text>
+
+  <rect x="810" y="726" width="230" height="84" rx="10" class="failed"/>
+  <text x="826" y="750" class="h2">Failed</text>
+  <text x="826" y="770" class="s">Every delivery failed, or no channel</text>
+  <text x="826" y="786" class="s">was on for 7 days</text>
+
+  <rect x="1060" y="726" width="280" height="84" rx="10" class="partial"/>
+  <text x="1076" y="750" class="h2">Partly failed</text>
+  <text x="1076" y="770" class="s">Some channels got it and some didn't.</text>
+  <text x="1076" y="786" class="s">Fix the channel, then retry.</text>
+</svg>
